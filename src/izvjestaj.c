@@ -4,6 +4,6 @@
 
 void prikaziIzvjestaj(Podaci *podaci)
 {
-    (void)podaci; /* obrisati ovaj red kada počnemo koristiti podatke */
+    (void)podaci;
     printf("\nZajednički izvještaj: ovaj dio je još u izradi.\n");
 }

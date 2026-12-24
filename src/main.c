@@ -30,8 +30,6 @@ static void prikaziGlavniMeni(void)
     fflush(stdout);
 }
 
-/* Vraća izbor od 0 do 8 ili -1 ako unos nije ispravan.
- * Kasnije ćemo ovdje koristiti funkciju unesiBroj. */
 static int procitajIzbor(void)
 {
     char red[DUZINA_REDA];
@@ -39,10 +37,9 @@ static int procitajIzbor(void)
     long broj;
 
     if (fgets(red, sizeof(red), stdin) == NULL) {
-        return 0; /* nema više unosa, pa izlazimo iz programa */
+        return 0;
     }
 
-    /* Ako je red predug, preskačemo ostatak. */
     if (strchr(red, '\n') == NULL) {
         int znak = getchar();
         while (znak != '\n' && znak != EOF) {
@@ -53,7 +50,6 @@ static int procitajIzbor(void)
 
     broj = strtol(red, &kraj, 10);
 
-    /* Nije unesen broj ili iza broja ima još znakova. */
     if (kraj == red || (*kraj != '\n' && *kraj != '\r')) {
         return -1;
     }
@@ -65,7 +61,7 @@ static int procitajIzbor(void)
 
 int main(void)
 {
-    Podaci podaci = {0}; /* na početku su sve liste prazne */
+    Podaci podaci = {0};
     int izbor;
 
     do {
