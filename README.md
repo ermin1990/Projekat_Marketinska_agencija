@@ -98,6 +98,23 @@ Vašu granu nemojte brisati nakon spajanja, jer na njoj radite do kraja projekta
 - Izmjene prvo upisujemo u privremenu datoteku. Ako spremanje ne uspije, ostaje prethodno stanje.
 - Ne koristimo apsolutne putanje, da program radi na svakom računaru.
 
+## Kako su podaci povezani
+
+Sve strukture su u datoteci `src/zajednicko.h`. Zapise povezujemo brojevima:
+
+| Zapis | Povezan je sa | Preko polja |
+|---|---|---|
+| `Kampanja` | ugovorom (`Klijent`) | `ugovorId` |
+| `Oglas` | kampanjom | `kampanjaId` |
+| `Oglas` | kanalom | `sifraKanala` |
+| `Ucinak` | oglasom | `oglasId` |
+
+- Jedan zapis `Klijent` je jedan ugovor. Klijent s dva ugovora ima dva zapisa s istom šifrom klijenta.
+- Jedan zapis `Kanal` je jedna cijena. Kada se cijena promijeni, dodajemo novi zapis s istom šifrom kanala.
+- Struktura `Podaci` drži sve nizove na jednom mjestu. Pravimo je u `main.c`, a moduli dobijaju pokazivač na nju.
+- Nazivi zajedničkih funkcija su u `.h` datotekama. Ako neko treba promijeniti naziv ili parametre, prvo se dogovorimo.
+- Pišemo jednostavan kod koji svako od nas može objasniti na odbrani.
+
 ## Provjere prije predaje
 
 Krećemo od ugovora na 1.000 KM za maj, kampanje A sa 600 KM i kampanje B sa 400 KM. U kampanji A je oglas 41 s limitom od 100 KM i cijenom klika od 0,40 KM.

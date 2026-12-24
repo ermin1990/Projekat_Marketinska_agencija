@@ -2,7 +2,8 @@
 
 #include <stdio.h>
 
-void meniKampanje(void)
+void meniKampanje(Podaci *podaci)
 {
+    (void)podaci; /* obrisati ovaj red kada počnemo koristiti podatke */
     printf("\nKampanje i budžeti: ovaj dio je još u izradi.\n");
 }

@@ -1,5 +1,3 @@
-#include <errno.h>
-#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -12,9 +10,9 @@
 #include "oglas.h"
 #include "provjera.h"
 #include "ucinak.h"
+#include "zajednicko.h"
 
-#define DUZINA_REDA 64
-#define POGRESAN_IZBOR (-1)
+#define DUZINA_REDA 100
 
 static void prikaziGlavniMeni(void)
 {
@@ -32,42 +30,42 @@ static void prikaziGlavniMeni(void)
     fflush(stdout);
 }
 
-/* Privremeno rješenje dok ne budu gotove zajedničke funkcije za unos.
- * Kraj ulaza (npr. Ctrl+D) tretiramo kao izlaz iz programa. */
+/* Vraća izbor od 0 do 8 ili -1 ako unos nije ispravan.
+ * Kasnije ćemo ovdje koristiti funkciju unesiBroj. */
 static int procitajIzbor(void)
 {
     char red[DUZINA_REDA];
+    char *kraj;
+    long broj;
 
-    if (fgets(red, sizeof red, stdin) == NULL) {
-        return 0;
+    if (fgets(red, sizeof(red), stdin) == NULL) {
+        return 0; /* nema više unosa, pa izlazimo iz programa */
     }
 
+    /* Ako je red predug, preskačemo ostatak. */
     if (strchr(red, '\n') == NULL) {
-        int znak;
-        int imaViska = 0;
-        while ((znak = getchar()) != '\n' && znak != EOF) {
-            imaViska = 1;
+        int znak = getchar();
+        while (znak != '\n' && znak != EOF) {
+            znak = getchar();
         }
-        if (imaViska) {
-            return POGRESAN_IZBOR;
-        }
+        return -1;
     }
 
-    red[strcspn(red, "\r\n")] = '\0';
+    broj = strtol(red, &kraj, 10);
 
-    char *kraj = NULL;
-    errno = 0;
-    long broj = strtol(red, &kraj, 10);
-
-    if (kraj == red || *kraj != '\0' || errno == ERANGE ||
-        broj < 0 || broj > INT_MAX) {
-        return POGRESAN_IZBOR;
+    /* Nije unesen broj ili iza broja ima još znakova. */
+    if (kraj == red || (*kraj != '\n' && *kraj != '\r')) {
+        return -1;
+    }
+    if (broj < 0 || broj > 8) {
+        return -1;
     }
     return (int)broj;
 }
 
 int main(void)
 {
+    Podaci podaci = {0}; /* na početku su sve liste prazne */
     int izbor;
 
     do {
@@ -76,28 +74,28 @@ int main(void)
 
         switch (izbor) {
         case 1:
-            meniKlijenti();
+            meniKlijenti(&podaci);
             break;
         case 2:
-            meniKampanje();
+            meniKampanje(&podaci);
             break;
         case 3:
-            meniKanali();
+            meniKanali(&podaci);
             break;
         case 4:
-            meniOglasi();
+            meniOglasi(&podaci);
             break;
         case 5:
-            meniUcinak();
+            meniUcinak(&podaci);
             break;
         case 6:
-            prikaziIzvjestaj();
+            prikaziIzvjestaj(&podaci);
             break;
         case 7:
-            izveziPodatke();
+            izveziPodatke(&podaci);
             break;
         case 8:
-            provjeriDatoteke();
+            provjeriDatoteke(&podaci);
             break;
         case 0:
             printf("\nDoviđenja!\n");
