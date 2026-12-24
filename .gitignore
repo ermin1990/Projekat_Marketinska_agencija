@@ -1,0 +1,18 @@
+# Izvršne datoteke i ostaci kompajliranja
+/agencija
+*.exe
+*.o
+*.dSYM/
+
+# Podaci koje program sam pravi pri pokretanju
+/podaci/
+
+# Postavke sistema i editora
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Lokalni materijali koji ne idu na GitHub
+/priprema/
+*.docx
+*.zip
