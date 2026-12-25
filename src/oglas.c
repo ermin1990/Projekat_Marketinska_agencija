@@ -5,5 +5,6 @@
 void meniOglasi(Podaci *podaci)
 {
     (void)podaci;
-    printf("\nOglasi i plan objava: ovaj dio je još u izradi.\n");
+    printf("\nOglasi i plan objava: ovaj dio je još u izradi\n");
 }
+
