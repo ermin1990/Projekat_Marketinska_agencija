@@ -6,7 +6,7 @@
 /* Dnevni učinak oglasa
  * Zadužena osoba: Muamer Kuralić */
 
-void meniUcinak(Podaci *podaci);
+
 
 /* Rezultat funkcije provjeriTrosak. Svi iznosi su u feninzima. */
 typedef struct {
@@ -15,6 +15,9 @@ typedef struct {
     long noviUkupniTrosak;          /* ukupni trošak oglasa nakon izmjene */
     long limit;                     /* dozvoljeni limit oglasa */
 } ProvjeraTroska;
+
+void meniUcinak(Podaci *podaci);
+void zbirniIzvjestaj(Podaci *podaci);
 
 int ucitajUcinke(ListaUcinaka *lista, const char *putanja);
 int sacuvajUcinke(ListaUcinaka *lista, const char *putanja);
