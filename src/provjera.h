@@ -3,9 +3,6 @@
 
 #include "zajednicko.h"
 
-/* Provjera datoteka
- * Zadužena osoba: Kenan Gurda */
-
 void provjeriDatoteke(Podaci *podaci);
 
 #endif

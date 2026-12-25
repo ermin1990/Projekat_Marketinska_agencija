@@ -3,9 +3,6 @@
 
 #include "zajednicko.h"
 
-/* Zajednički izvještaj
- * Zadužena osoba: Muamer Kuralić */
-
 void prikaziIzvjestaj(Podaci *podaci);
 
 #endif

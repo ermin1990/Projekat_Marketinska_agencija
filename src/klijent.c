@@ -4,6 +4,6 @@
 
 void meniKlijenti(Podaci *podaci)
 {
-    (void)podaci; /* obrisati ovaj red kada počnemo koristiti podatke */
+    (void)podaci;
     printf("\nKlijenti i ugovori: ovaj dio je još u izradi.\n");
 }

@@ -4,6 +4,6 @@
 
 void meniOglasi(Podaci *podaci)
 {
-    (void)podaci; /* obrisati ovaj red kada počnemo koristiti podatke */
+    (void)podaci;
     printf("\nOglasi i plan objava: ovaj dio je još u izradi.\n");
 }
