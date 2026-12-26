@@ -1,13 +1,15 @@
 #include "klijent.h"
 
 #include <stdio.h>
+#include <stdlib.h>
 
 void meniKlijenti(Podaci *podaci)
 {
 
     char red[100] = "";
 
-    
+    char *kraj;
+    long izbor;
 
     (void)podaci;
     printf("\n--- KLIJENTI I UGOVORI ---\n");
@@ -16,7 +18,28 @@ void meniKlijenti(Podaci *podaci)
     printf("0. Nazad na glavni meni\n");
 
     printf("Izbor > ");
-    fgets(red,sizeof(red),stdin);
-    printf("Upisao si: %s", red);
+    fgets(red, sizeof(red), stdin);
 
+    izbor = strtol(red, &kraj, 10);
+
+    if (kraj == red || (*kraj != '\n' && *kraj != '\r'))
+    {
+        izbor = -1;
+    }
+    
+    switch (izbor) {
+    case 1:
+        printf("\nDodavanje ugovora: još u izradi.\n");
+        break;
+    case 2:
+        printf("\nPrikaz ugovora: još u izradi.\n");
+        break;
+    case 0:
+        printf("\nVraćam se na glavni meni.\n");
+        break;
+    default:
+        printf("\nTa opcija ne postoji. Unesite 0, 1 ili 2.\n");
+        break;
+    }
 }
+
