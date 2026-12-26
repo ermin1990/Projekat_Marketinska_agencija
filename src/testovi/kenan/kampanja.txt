@@ -1,0 +1,3 @@
+id	ugovorId	naziv	cilj	pocetak	kraj	budzet	stanje
+1	1	A	C	20270501	20270531	60000	1
+2	1	B	C	20270501	20270531	40000	1
