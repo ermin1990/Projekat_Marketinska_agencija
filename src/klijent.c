@@ -20,7 +20,9 @@ void meniKlijenti(Podaci *podaci)
     printf("0. Nazad na glavni meni\n");
 
     printf("Izbor > ");
-    fgets(red, sizeof(red), stdin);
+    if(fgets(red, sizeof(red), stdin) == NULL){
+        return;
+    }
 
     izbor = strtol(red, &kraj, 10);
 
