@@ -12,6 +12,8 @@ void meniKlijenti(Podaci *podaci)
     long izbor;
 
     (void)podaci;
+
+    do{
     printf("\n--- KLIJENTI I UGOVORI ---\n");
     printf("1. Dodaj ugovor\n");
     printf("2. Prikaži sve ugovore\n");
@@ -41,5 +43,6 @@ void meniKlijenti(Podaci *podaci)
         printf("\nTa opcija ne postoji. Unesite 0, 1 ili 2.\n");
         break;
     }
+    }while(izbor != 0);
 }
 
