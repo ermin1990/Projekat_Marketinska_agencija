@@ -1,0 +1,1535 @@
+{
+ "vrijeme": "2026-12-26T20:53:14+00:00",
+ "repo": "https://github.com/ermin1990/Projekat_Marketinska_agencija",
+ "main": {
+  "grana": "main",
+  "ispred": 0,
+  "iza": 0,
+  "commit": {
+   "oznaka": "b1e4cf5",
+   "vrijeme": "2026-12-26T21:52:58+01:00",
+   "poruka": "Merge pull request #23 from ermin1990/pregled-projekta"
+  },
+  "kompajliranje": {
+   "radi": true,
+   "upozorenja": 0,
+   "poruke": ""
+  },
+  "moduli": [
+   {
+    "naziv": "klijent.c",
+    "stanje": "početni kostur",
+    "redova": 9,
+    "najavljeno": 4,
+    "nedostaju": [
+     "ucitajKlijente",
+     "sacuvajKlijente",
+     "nadjiUgovor"
+    ]
+   },
+   {
+    "naziv": "datoteke.c",
+    "stanje": "nema datoteke",
+    "redova": 0,
+    "najavljeno": 3,
+    "nedostaju": [
+     "ucitajSve",
+     "sacuvajSve",
+     "oslobodiSve"
+    ]
+   },
+   {
+    "naziv": "kampanja.c",
+    "stanje": "početni kostur",
+    "redova": 9,
+    "najavljeno": 5,
+    "nedostaju": [
+     "ucitajKampanje",
+     "sacuvajKampanje",
+     "nadjiKampanju",
+     "zbirBudzeta"
+    ]
+   },
+   {
+    "naziv": "unos.c",
+    "stanje": "nema datoteke",
+    "redova": 0,
+    "najavljeno": 9,
+    "nedostaju": [
+     "unesiBroj",
+     "unesiIznos",
+     "unesiTekst",
+     "unesiDatum",
+     "potvrdi",
+     "datumPostoji",
+     "uporediDatume",
+     "ispisiIznos",
+     "ispisiDatum"
+    ]
+   },
+   {
+    "naziv": "kanal.c",
+    "stanje": "početni kostur",
+    "redova": 9,
+    "najavljeno": 4,
+    "nedostaju": [
+     "ucitajKanale",
+     "sacuvajKanale",
+     "nadjiCijenu"
+    ]
+   },
+   {
+    "naziv": "izvoz.c",
+    "stanje": "početni kostur",
+    "redova": 9,
+    "najavljeno": 1,
+    "nedostaju": []
+   },
+   {
+    "naziv": "oglas.c",
+    "stanje": "početni kostur",
+    "redova": 9,
+    "najavljeno": 5,
+    "nedostaju": [
+     "ucitajOglase",
+     "sacuvajOglase",
+     "nadjiOglas",
+     "zbirLimita"
+    ]
+   },
+   {
+    "naziv": "provjera.c",
+    "stanje": "početni kostur",
+    "redova": 9,
+    "najavljeno": 1,
+    "nedostaju": []
+   },
+   {
+    "naziv": "ucinak.c",
+    "stanje": "početni kostur",
+    "redova": 9,
+    "najavljeno": 5,
+    "nedostaju": [
+     "ucitajUcinke",
+     "sacuvajUcinke",
+     "provjeriTrosak",
+     "trosakOglasa"
+    ]
+   },
+   {
+    "naziv": "izvjestaj.c",
+    "stanje": "početni kostur",
+    "redova": 9,
+    "najavljeno": 1,
+    "nedostaju": []
+   }
+  ],
+  "demo": [
+   {
+    "izbor": "1",
+    "naziv": "Klijenti i ugovori",
+    "stanje": "još u izradi",
+    "ispis": "Klijenti i ugovori: ovaj dio je još u izradi."
+   },
+   {
+    "izbor": "2",
+    "naziv": "Kampanje i budžeti",
+    "stanje": "još u izradi",
+    "ispis": "Kampanje i budžeti: ovaj dio je još u izradi."
+   },
+   {
+    "izbor": "3",
+    "naziv": "Kanali i cjenovnici",
+    "stanje": "još u izradi",
+    "ispis": "Kanali i cjenovnici: ovaj dio je još u izradi."
+   },
+   {
+    "izbor": "4",
+    "naziv": "Oglasi i plan objava",
+    "stanje": "još u izradi",
+    "ispis": "Oglasi i plan objava: ovaj dio je još u izradi."
+   },
+   {
+    "izbor": "5",
+    "naziv": "Dnevni učinak oglasa",
+    "stanje": "još u izradi",
+    "ispis": "Dnevni učinak oglasa: ovaj dio je još u izradi."
+   },
+   {
+    "izbor": "6",
+    "naziv": "Zajednički izvještaj",
+    "stanje": "još u izradi",
+    "ispis": "Zajednički izvještaj: ovaj dio je još u izradi."
+   },
+   {
+    "izbor": "7",
+    "naziv": "Izvoz podataka",
+    "stanje": "još u izradi",
+    "ispis": "Izvoz podataka: ovaj dio je još u izradi."
+   },
+   {
+    "izbor": "8",
+    "naziv": "Provjera datoteka",
+    "stanje": "još u izradi",
+    "ispis": "Provjera datoteka: ovaj dio je još u izradi."
+   },
+   {
+    "izbor": "9",
+    "naziv": "Pogrešan izbor",
+    "stanje": "radi",
+    "ispis": "Ta opcija ne postoji. Unesite broj od 0 do 8."
+   }
+  ]
+ },
+ "clanovi": [
+  {
+   "ime": "Ermin Selimović",
+   "modul": "Klijenti i ugovori",
+   "rad": {
+    "grana": "ermin-klijenti-ugovori",
+    "ispred": 0,
+    "iza": 2,
+    "commit": {
+     "oznaka": "19371c2",
+     "vrijeme": "2026-12-24T22:19:20+01:00",
+     "poruka": "Obrisani komentari iz koda"
+    },
+    "kompajliranje": {
+     "radi": true,
+     "upozorenja": 0,
+     "poruke": ""
+    },
+    "moduli": [
+     {
+      "naziv": "klijent.c",
+      "stanje": "početni kostur",
+      "redova": 9,
+      "najavljeno": 4,
+      "nedostaju": [
+       "ucitajKlijente",
+       "sacuvajKlijente",
+       "nadjiUgovor"
+      ]
+     },
+     {
+      "naziv": "datoteke.c",
+      "stanje": "nema datoteke",
+      "redova": 0,
+      "najavljeno": 3,
+      "nedostaju": [
+       "ucitajSve",
+       "sacuvajSve",
+       "oslobodiSve"
+      ]
+     }
+    ],
+    "demo": [
+     {
+      "izbor": "1",
+      "naziv": "Klijenti i ugovori",
+      "stanje": "još u izradi",
+      "ispis": "Klijenti i ugovori: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "2",
+      "naziv": "Kampanje i budžeti",
+      "stanje": "još u izradi",
+      "ispis": "Kampanje i budžeti: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "3",
+      "naziv": "Kanali i cjenovnici",
+      "stanje": "još u izradi",
+      "ispis": "Kanali i cjenovnici: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "4",
+      "naziv": "Oglasi i plan objava",
+      "stanje": "još u izradi",
+      "ispis": "Oglasi i plan objava: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "5",
+      "naziv": "Dnevni učinak oglasa",
+      "stanje": "još u izradi",
+      "ispis": "Dnevni učinak oglasa: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "6",
+      "naziv": "Zajednički izvještaj",
+      "stanje": "još u izradi",
+      "ispis": "Zajednički izvještaj: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "7",
+      "naziv": "Izvoz podataka",
+      "stanje": "još u izradi",
+      "ispis": "Izvoz podataka: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "8",
+      "naziv": "Provjera datoteka",
+      "stanje": "još u izradi",
+      "ispis": "Provjera datoteka: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "9",
+      "naziv": "Pogrešan izbor",
+      "stanje": "radi",
+      "ispis": "Ta opcija ne postoji. Unesite broj od 0 do 8."
+     }
+    ]
+   }
+  },
+  {
+   "ime": "Damir Kanić",
+   "modul": "Kampanje i budžeti",
+   "rad": {
+    "grana": "damir-kampanje-budzeti",
+    "ispred": 0,
+    "iza": 2,
+    "commit": {
+     "oznaka": "19371c2",
+     "vrijeme": "2026-12-24T22:19:20+01:00",
+     "poruka": "Obrisani komentari iz koda"
+    },
+    "kompajliranje": {
+     "radi": true,
+     "upozorenja": 0,
+     "poruke": ""
+    },
+    "moduli": [
+     {
+      "naziv": "kampanja.c",
+      "stanje": "početni kostur",
+      "redova": 9,
+      "najavljeno": 5,
+      "nedostaju": [
+       "ucitajKampanje",
+       "sacuvajKampanje",
+       "nadjiKampanju",
+       "zbirBudzeta"
+      ]
+     },
+     {
+      "naziv": "unos.c",
+      "stanje": "nema datoteke",
+      "redova": 0,
+      "najavljeno": 9,
+      "nedostaju": [
+       "unesiBroj",
+       "unesiIznos",
+       "unesiTekst",
+       "unesiDatum",
+       "potvrdi",
+       "datumPostoji",
+       "uporediDatume",
+       "ispisiIznos",
+       "ispisiDatum"
+      ]
+     }
+    ],
+    "demo": [
+     {
+      "izbor": "1",
+      "naziv": "Klijenti i ugovori",
+      "stanje": "još u izradi",
+      "ispis": "Klijenti i ugovori: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "2",
+      "naziv": "Kampanje i budžeti",
+      "stanje": "još u izradi",
+      "ispis": "Kampanje i budžeti: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "3",
+      "naziv": "Kanali i cjenovnici",
+      "stanje": "još u izradi",
+      "ispis": "Kanali i cjenovnici: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "4",
+      "naziv": "Oglasi i plan objava",
+      "stanje": "još u izradi",
+      "ispis": "Oglasi i plan objava: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "5",
+      "naziv": "Dnevni učinak oglasa",
+      "stanje": "još u izradi",
+      "ispis": "Dnevni učinak oglasa: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "6",
+      "naziv": "Zajednički izvještaj",
+      "stanje": "još u izradi",
+      "ispis": "Zajednički izvještaj: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "7",
+      "naziv": "Izvoz podataka",
+      "stanje": "još u izradi",
+      "ispis": "Izvoz podataka: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "8",
+      "naziv": "Provjera datoteka",
+      "stanje": "još u izradi",
+      "ispis": "Provjera datoteka: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "9",
+      "naziv": "Pogrešan izbor",
+      "stanje": "radi",
+      "ispis": "Ta opcija ne postoji. Unesite broj od 0 do 8."
+     }
+    ]
+   }
+  },
+  {
+   "ime": "Suljo Ćatić",
+   "modul": "Kanali i cjenovnici",
+   "rad": {
+    "grana": "suljo-kanali-cjenovnici",
+    "ispred": 0,
+    "iza": 2,
+    "commit": {
+     "oznaka": "19371c2",
+     "vrijeme": "2026-12-24T22:19:20+01:00",
+     "poruka": "Obrisani komentari iz koda"
+    },
+    "kompajliranje": {
+     "radi": true,
+     "upozorenja": 0,
+     "poruke": ""
+    },
+    "moduli": [
+     {
+      "naziv": "kanal.c",
+      "stanje": "početni kostur",
+      "redova": 9,
+      "najavljeno": 4,
+      "nedostaju": [
+       "ucitajKanale",
+       "sacuvajKanale",
+       "nadjiCijenu"
+      ]
+     },
+     {
+      "naziv": "izvoz.c",
+      "stanje": "početni kostur",
+      "redova": 9,
+      "najavljeno": 1,
+      "nedostaju": []
+     }
+    ],
+    "demo": [
+     {
+      "izbor": "1",
+      "naziv": "Klijenti i ugovori",
+      "stanje": "još u izradi",
+      "ispis": "Klijenti i ugovori: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "2",
+      "naziv": "Kampanje i budžeti",
+      "stanje": "još u izradi",
+      "ispis": "Kampanje i budžeti: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "3",
+      "naziv": "Kanali i cjenovnici",
+      "stanje": "još u izradi",
+      "ispis": "Kanali i cjenovnici: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "4",
+      "naziv": "Oglasi i plan objava",
+      "stanje": "još u izradi",
+      "ispis": "Oglasi i plan objava: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "5",
+      "naziv": "Dnevni učinak oglasa",
+      "stanje": "još u izradi",
+      "ispis": "Dnevni učinak oglasa: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "6",
+      "naziv": "Zajednički izvještaj",
+      "stanje": "još u izradi",
+      "ispis": "Zajednički izvještaj: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "7",
+      "naziv": "Izvoz podataka",
+      "stanje": "još u izradi",
+      "ispis": "Izvoz podataka: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "8",
+      "naziv": "Provjera datoteka",
+      "stanje": "još u izradi",
+      "ispis": "Provjera datoteka: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "9",
+      "naziv": "Pogrešan izbor",
+      "stanje": "radi",
+      "ispis": "Ta opcija ne postoji. Unesite broj od 0 do 8."
+     }
+    ]
+   }
+  },
+  {
+   "ime": "Kenan Gurda",
+   "modul": "Oglasi i plan objava",
+   "rad": {
+    "grana": "kenan-oglasi-plan-objava",
+    "ispred": 4,
+    "iza": 2,
+    "commit": {
+     "oznaka": "4b4b6dd",
+     "vrijeme": "2026-12-26T21:39:59+01:00",
+     "poruka": "testni podaci za oglase i provjeru datoteka"
+    },
+    "kompajliranje": {
+     "radi": false,
+     "upozorenja": 0,
+     "poruke": "/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccfD0oXr.o: in function `ucitajOglase':\nprovjera.c:(.text+0x1e07): undefined reference to `nadjiOglas'\n/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccfD0oXr.o: in function `provjeriUcinke':\nprovjera.c:(.text+0x2b3f): undefined reference to `nadjiOglas'\n/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccfD0oXr.o: in function `provjeriOglase':\nprovjera.c:(.text+0x2ed4): undefined reference to `nadjiOglas'\n/usr/bin/x86_64-linux-gnu-ld.bfd: provjera.c:(.text+0x2f43): undefined reference to `kgPravila'\n/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccfD0oXr.o: in function `kgPotvrdi':\nprovjera.c:(.text+0x3874): undefined reference to `nadjiOglas'\ncollect2: error: ld returned 1 exit status"
+    },
+    "moduli": [
+     {
+      "naziv": "oglas.c",
+      "stanje": "početni kostur",
+      "redova": 10,
+      "najavljeno": 5,
+      "nedostaju": [
+       "nadjiOglas",
+       "zbirLimita"
+      ]
+     },
+     {
+      "naziv": "provjera.c",
+      "stanje": "u izradi",
+      "redova": 679,
+      "najavljeno": 13,
+      "nedostaju": [
+       "kgCijena",
+       "kgPravila"
+      ]
+     }
+    ],
+    "demo": []
+   }
+  },
+  {
+   "ime": "Muamer Kuralić",
+   "modul": "Dnevni učinak oglasa",
+   "rad": {
+    "grana": "muamer-dnevni-ucinak",
+    "ispred": 3,
+    "iza": 2,
+    "commit": {
+     "oznaka": "ca73ed3",
+     "vrijeme": "2026-12-25T18:41:08+01:00",
+     "poruka": "Merge branch 'muamer-dnevni-ucinak' of https://github.com/ermin1990/Projekat_Marketinska_agencija into muamer-dnevni-ucinak"
+    },
+    "kompajliranje": {
+     "radi": true,
+     "upozorenja": 0,
+     "poruke": ""
+    },
+    "moduli": [
+     {
+      "naziv": "ucinak.c",
+      "stanje": "početni kostur",
+      "redova": 11,
+      "najavljeno": 6,
+      "nedostaju": [
+       "zbirniIzvjestaj",
+       "ucitajUcinke",
+       "sacuvajUcinke",
+       "provjeriTrosak",
+       "trosakOglasa"
+      ]
+     },
+     {
+      "naziv": "izvjestaj.c",
+      "stanje": "početni kostur",
+      "redova": 9,
+      "najavljeno": 1,
+      "nedostaju": []
+     }
+    ],
+    "demo": [
+     {
+      "izbor": "1",
+      "naziv": "Klijenti i ugovori",
+      "stanje": "još u izradi",
+      "ispis": "Klijenti i ugovori: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "2",
+      "naziv": "Kampanje i budžeti",
+      "stanje": "još u izradi",
+      "ispis": "Kampanje i budžeti: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "3",
+      "naziv": "Kanali i cjenovnici",
+      "stanje": "još u izradi",
+      "ispis": "Kanali i cjenovnici: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "4",
+      "naziv": "Oglasi i plan objava",
+      "stanje": "još u izradi",
+      "ispis": "Oglasi i plan objava: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "5",
+      "naziv": "Dnevni učinak oglasa",
+      "stanje": "još u izradi",
+      "ispis": "Dnevni učinak oglasa: ovaj dio je još u izradi.\nProba"
+     },
+     {
+      "izbor": "6",
+      "naziv": "Zajednički izvještaj",
+      "stanje": "još u izradi",
+      "ispis": "Zajednički izvještaj: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "7",
+      "naziv": "Izvoz podataka",
+      "stanje": "još u izradi",
+      "ispis": "Izvoz podataka: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "8",
+      "naziv": "Provjera datoteka",
+      "stanje": "još u izradi",
+      "ispis": "Provjera datoteka: ovaj dio je još u izradi."
+     },
+     {
+      "izbor": "9",
+      "naziv": "Pogrešan izbor",
+      "stanje": "radi",
+      "ispis": "Ta opcija ne postoji. Unesite broj od 0 do 8."
+     }
+    ]
+   }
+  }
+ ],
+ "zadaci": [
+  {
+   "broj": 1,
+   "naslov": "Dogovoriti zajedničke tipove i nazive funkcija",
+   "link": "https://github.com/ermin1990/Projekat_Marketinska_agencija/issues/1",
+   "zatvoren": false,
+   "osoba": "svi zajedno",
+   "stavke": [
+    {
+     "tekst": "Dogovoriti tip za novac u feninzima i tip za datum",
+     "gotovo": false
+    },
+    {
+     "tekst": "Dogovoriti tip za trajnu brojčanu oznaku zapisa",
+     "gotovo": false
+    },
+    {
+     "tekst": "Napisati strukture Klijent, Kampanja, Kanal, Oglas i Ucinak",
+     "gotovo": false
+    },
+    {
+     "tekst": "Odlučiti kako čuvamo više ugovora jednog klijenta i više cijena jednog kanala",
+     "gotovo": false
+    },
+    {
+     "tekst": "Popisati stanja kampanje i oglasa kao enum",
+     "gotovo": false
+    },
+    {
+     "tekst": "Dogovoriti kako svaki modul čuva niz, broj zapisa i kapacitet (size_t)",
+     "gotovo": false
+    },
+    {
+     "tekst": "Dogovoriti parametre i povratnu vrijednost funkcije provjeriTrosak",
+     "gotovo": false
+    },
+    {
+     "tekst": "Sve zajedničko upisati u src/zajednicko.h",
+     "gotovo": false
+    }
+   ],
+   "ceka": []
+  },
+  {
+   "broj": 2,
+   "naslov": "Završiti glavni meni i siguran izlaz iz programa",
+   "link": "https://github.com/ermin1990/Projekat_Marketinska_agencija/issues/2",
+   "zatvoren": false,
+   "osoba": "Ermin Selimović",
+   "stavke": [
+    {
+     "tekst": "Pri pokretanju učitati podatke svih modula",
+     "gotovo": false
+    },
+    {
+     "tekst": "Privremeno čitanje izbora zamijeniti zajedničkom funkcijom za unos",
+     "gotovo": false
+    },
+    {
+     "tekst": "Pri izlazu provjeriti ima li nespremljenih izmjena",
+     "gotovo": false
+    },
+    {
+     "tekst": "Ponuditi spremanje, izlaz bez spremanja i odustajanje",
+     "gotovo": false
+    },
+    {
+     "tekst": "Prije kraja osloboditi svu zauzetu memoriju",
+     "gotovo": false
+    }
+   ],
+   "ceka": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "broj": 3,
+   "naslov": "Napisati zajedničke funkcije za unos",
+   "link": "https://github.com/ermin1990/Projekat_Marketinska_agencija/issues/3",
+   "zatvoren": false,
+   "osoba": "Damir Kanić",
+   "stavke": [
+    {
+     "tekst": "Čitanje cijelog reda pomoću fgets, uz obradu predugog unosa",
+     "gotovo": false
+    },
+    {
+     "tekst": "Unos cijelog broja pomoću strtol, uz provjeru raspona i viška znakova",
+     "gotovo": false
+    },
+    {
+     "tekst": "Unos iznosa u KM i pretvaranje u feninge bez upotrebe decimalnih tipova",
+     "gotovo": false
+    },
+    {
+     "tekst": "Unos teksta uz zabranu tabulatora i praznog unosa",
+     "gotovo": false
+    },
+    {
+     "tekst": "Unos datuma u obliku DD.MM.GGGG., uz provjeru da datum zaista postoji",
+     "gotovo": false
+    },
+    {
+     "tekst": "Potvrda d/n i mogućnost odustajanja",
+     "gotovo": false
+    },
+    {
+     "tekst": "Ispis iznosa i datuma u istom obliku u cijelom programu",
+     "gotovo": false
+    }
+   ],
+   "ceka": [
+    1
+   ]
+  },
+  {
+   "broj": 4,
+   "naslov": "Napisati zajedničko učitavanje i sigurno spremanje",
+   "link": "https://github.com/ermin1990/Projekat_Marketinska_agencija/issues/4",
+   "zatvoren": false,
+   "osoba": "Ermin Selimović",
+   "stavke": [
+    {
+     "tekst": "Pri prvom pokretanju napraviti mapu podaci i prazne datoteke s nazivima polja u prvom redu",
+     "gotovo": false
+    },
+    {
+     "tekst": "Podržati i Windows i macOS/Linux pri pravljenju mape",
+     "gotovo": false
+    },
+    {
+     "tekst": "Napisati pomoćne funkcije za čitanje reda i razdvajanje polja tabulatorom",
+     "gotovo": false
+    },
+    {
+     "tekst": "Prijaviti broj oštećenog reda",
+     "gotovo": false
+    },
+    {
+     "tekst": "Izmjene prvo upisati u privremene datoteke, pa tek onda zamijeniti prave",
+     "gotovo": false
+    },
+    {
+     "tekst": "Ako spremanje ne uspije, vratiti cijelo prethodno stanje",
+     "gotovo": false
+    }
+   ],
+   "ceka": [
+    1
+   ]
+  },
+  {
+   "broj": 5,
+   "naslov": "Klijenti i ugovori: osnovne operacije",
+   "link": "https://github.com/ermin1990/Projekat_Marketinska_agencija/issues/5",
+   "zatvoren": false,
+   "osoba": "Ermin Selimović",
+   "stavke": [
+    {
+     "tekst": "Dinamički niz s brojem zapisa i kapacitetom (malloc, realloc, free)",
+     "gotovo": false
+    },
+    {
+     "tekst": "Podmeni s povratkom na glavni meni",
+     "gotovo": false
+    },
+    {
+     "tekst": "Dodavanje zapisa i automatska dodjela trajne oznake",
+     "gotovo": false
+    },
+    {
+     "tekst": "Pregled svih zapisa i pretraga po oznaci",
+     "gotovo": false
+    },
+    {
+     "tekst": "Izmjena, uz prikaz stare i nove vrijednosti prije potvrde",
+     "gotovo": false
+    },
+    {
+     "tekst": "Brisanje: ako ugovor ima kampanje, navesti koje sprečavaju brisanje",
+     "gotovo": false
+    },
+    {
+     "tekst": "Filtriranje i sortiranje: po nazivu, djelatnosti i periodu važenja, te po ukupnoj vrijednosti ugovora",
+     "gotovo": false
+    },
+    {
+     "tekst": "Učitavanje iz datoteke podaci/klijent.txt i spremanje u nju",
+     "gotovo": false
+    }
+   ],
+   "ceka": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "broj": 6,
+   "naslov": "Kampanje i budžeti: osnovne operacije",
+   "link": "https://github.com/ermin1990/Projekat_Marketinska_agencija/issues/6",
+   "zatvoren": false,
+   "osoba": "Damir Kanić",
+   "stavke": [
+    {
+     "tekst": "Dinamički niz s brojem zapisa i kapacitetom (malloc, realloc, free)",
+     "gotovo": false
+    },
+    {
+     "tekst": "Podmeni s povratkom na glavni meni",
+     "gotovo": false
+    },
+    {
+     "tekst": "Dodavanje zapisa i automatska dodjela trajne oznake",
+     "gotovo": false
+    },
+    {
+     "tekst": "Pregled svih zapisa i pretraga po oznaci",
+     "gotovo": false
+    },
+    {
+     "tekst": "Izmjena, uz prikaz stare i nove vrijednosti prije potvrde",
+     "gotovo": false
+    },
+    {
+     "tekst": "Brisanje: ako kampanja ima oglase, navesti koji sprečavaju brisanje",
+     "gotovo": false
+    },
+    {
+     "tekst": "Filtriranje i sortiranje: po ugovoru, statusu i datumu",
+     "gotovo": false
+    },
+    {
+     "tekst": "Učitavanje iz datoteke podaci/kampanja.txt i spremanje u nju",
+     "gotovo": false
+    }
+   ],
+   "ceka": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "broj": 7,
+   "naslov": "Kanali i cjenovnici: osnovne operacije",
+   "link": "https://github.com/ermin1990/Projekat_Marketinska_agencija/issues/7",
+   "zatvoren": false,
+   "osoba": "Suljo Ćatić",
+   "stavke": [
+    {
+     "tekst": "Dinamički niz s brojem zapisa i kapacitetom (malloc, realloc, free)",
+     "gotovo": false
+    },
+    {
+     "tekst": "Podmeni s povratkom na glavni meni",
+     "gotovo": false
+    },
+    {
+     "tekst": "Dodavanje zapisa i automatska dodjela trajne oznake",
+     "gotovo": false
+    },
+    {
+     "tekst": "Pregled svih zapisa i pretraga po oznaci",
+     "gotovo": false
+    },
+    {
+     "tekst": "Izmjena, uz prikaz stare i nove vrijednosti prije potvrde",
+     "gotovo": false
+    },
+    {
+     "tekst": "Brisanje: ako kanal ima oglase, ponuditi povlačenje iz ponude",
+     "gotovo": false
+    },
+    {
+     "tekst": "Filtriranje i sortiranje: po ciljnoj publici, vrsti medija i cijeni",
+     "gotovo": false
+    },
+    {
+     "tekst": "Učitavanje iz datoteke podaci/kanal.txt i spremanje u nju",
+     "gotovo": false
+    }
+   ],
+   "ceka": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "broj": 8,
+   "naslov": "Oglasi i plan objava: osnovne operacije",
+   "link": "https://github.com/ermin1990/Projekat_Marketinska_agencija/issues/8",
+   "zatvoren": false,
+   "osoba": "Kenan Gurda",
+   "stavke": [
+    {
+     "tekst": "Dinamički niz s brojem zapisa i kapacitetom (malloc, realloc, free)",
+     "gotovo": false
+    },
+    {
+     "tekst": "Podmeni s povratkom na glavni meni",
+     "gotovo": false
+    },
+    {
+     "tekst": "Dodavanje zapisa i automatska dodjela trajne oznake",
+     "gotovo": false
+    },
+    {
+     "tekst": "Pregled svih zapisa i pretraga po oznaci",
+     "gotovo": false
+    },
+    {
+     "tekst": "Izmjena, uz prikaz stare i nove vrijednosti prije potvrde",
+     "gotovo": false
+    },
+    {
+     "tekst": "Brisanje: ako oglas ima učinak, ponuditi zaključenje",
+     "gotovo": false
+    },
+    {
+     "tekst": "Filtriranje i sortiranje: po datumu, kanalu i stanju",
+     "gotovo": false
+    },
+    {
+     "tekst": "Učitavanje iz datoteke podaci/oglas.txt i spremanje u nju",
+     "gotovo": false
+    }
+   ],
+   "ceka": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "broj": 9,
+   "naslov": "Dnevni učinak oglasa: osnovne operacije",
+   "link": "https://github.com/ermin1990/Projekat_Marketinska_agencija/issues/9",
+   "zatvoren": false,
+   "osoba": "Muamer Kuralić",
+   "stavke": [
+    {
+     "tekst": "Dinamički niz s brojem zapisa i kapacitetom (malloc, realloc, free)",
+     "gotovo": false
+    },
+    {
+     "tekst": "Podmeni s povratkom na glavni meni",
+     "gotovo": false
+    },
+    {
+     "tekst": "Dodavanje zapisa i automatska dodjela trajne oznake",
+     "gotovo": false
+    },
+    {
+     "tekst": "Pregled svih zapisa i pretraga po oznaci",
+     "gotovo": false
+    },
+    {
+     "tekst": "Izmjena, uz prikaz stare i nove vrijednosti prije potvrde",
+     "gotovo": false
+    },
+    {
+     "tekst": "Brisanje: prije potvrde pokazati kako se mijenjaju zbirni pokazatelji",
+     "gotovo": false
+    },
+    {
+     "tekst": "Filtriranje i sortiranje: po oglasu, datumu i broju kupovina",
+     "gotovo": false
+    },
+    {
+     "tekst": "Učitavanje iz datoteke podaci/ucinak.txt i spremanje u nju",
+     "gotovo": false
+    }
+   ],
+   "ceka": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "broj": 10,
+   "naslov": "Klijenti i ugovori: pravila i zatvaranje ugovora",
+   "link": "https://github.com/ermin1990/Projekat_Marketinska_agencija/issues/10",
+   "zatvoren": false,
+   "osoba": "Ermin Selimović",
+   "stavke": [
+    {
+     "tekst": "Broj ugovora mora biti jedinstven",
+     "gotovo": false
+    },
+    {
+     "tekst": "Vrijednost ugovora ne može pasti ispod zbira budžeta njegovih kampanja",
+     "gotovo": false
+    },
+    {
+     "tekst": "Nakon izmjene datuma sve kampanje moraju ostati unutar perioda ugovora",
+     "gotovo": false
+    },
+    {
+     "tekst": "Za svaki ugovor prikazati povezane kampanje i neraspoređeni iznos",
+     "gotovo": false
+    },
+    {
+     "tekst": "Sortirati klijente po ukupnoj vrijednosti svih ugovora",
+     "gotovo": false
+    },
+    {
+     "tekst": "Ugovor zatvoriti samo ako su sve kampanje završene, uz prikaz razlike ugovorenog i utrošenog iznosa",
+     "gotovo": false
+    }
+   ],
+   "ceka": [
+    5,
+    6
+   ]
+  },
+  {
+   "broj": 11,
+   "naslov": "Kampanje i budžeti: raspodjela i prijenos sredstava",
+   "link": "https://github.com/ermin1990/Projekat_Marketinska_agencija/issues/11",
+   "zatvoren": false,
+   "osoba": "Damir Kanić",
+   "stavke": [
+    {
+     "tekst": "Sredstva ugovora rezervisati već pri izradi nacrta",
+     "gotovo": false
+    },
+    {
+     "tekst": "Pri promjeni budžeta sabrati ostale kampanje istog ugovora i dodati predloženi iznos",
+     "gotovo": false
+    },
+    {
+     "tekst": "Budžet ne može pasti ispod iznosa raspoređenog na oglase",
+     "gotovo": false
+    },
+    {
+     "tekst": "Aktivirati kampanju nakon provjere sredstava",
+     "gotovo": false
+    },
+    {
+     "tekst": "Prijenos dozvoliti samo između dvije aktivne kampanje iz istog ugovora",
+     "gotovo": false
+    },
+    {
+     "tekst": "Pripremiti oba nova iznosa prije spremanja i prikazati stanje prije i poslije",
+     "gotovo": false
+    },
+    {
+     "tekst": "Prikazati aktivne kampanje s manje od 10 % neraspoređenog budžeta",
+     "gotovo": false
+    },
+    {
+     "tekst": "Završetak dozvoliti tek kada su svi oglasi završeni ili otkazani",
+     "gotovo": false
+    }
+   ],
+   "ceka": [
+    5,
+    6,
+    8
+   ]
+  },
+  {
+   "broj": 12,
+   "naslov": "Kanali i cjenovnici: historija cijena i računanje klikova",
+   "link": "https://github.com/ermin1990/Projekat_Marketinska_agencija/issues/12",
+   "zatvoren": false,
+   "osoba": "Suljo Ćatić",
+   "stavke": [
+    {
+     "tekst": "Voditi historiju cijena za svaki kanal",
+     "gotovo": false
+    },
+    {
+     "tekst": "Odbiti cijenu koja nije pozitivna i dvije cijene istog kanala s istim datumom primjene",
+     "gotovo": false
+    },
+    {
+     "tekst": "Za zadani datum pronaći posljednju cijenu koja je tada važila",
+     "gotovo": false
+    },
+    {
+     "tekst": "Kanal bez važeće cijene ne nuditi za oglase",
+     "gotovo": false
+    },
+    {
+     "tekst": "Za zadani budžet izračunati broj cijelih klikova i ostatak novca",
+     "gotovo": false
+    },
+    {
+     "tekst": "Za odabranu publiku poredati dostupne kanale od najjeftinijeg do najskupljeg",
+     "gotovo": false
+    },
+    {
+     "tekst": "Omogućiti povlačenje kanala iz ponude bez uticaja na ranije obračune",
+     "gotovo": false
+    }
+   ],
+   "ceka": [
+    7,
+    8
+   ]
+  },
+  {
+   "broj": 13,
+   "naslov": "Oglasi i plan objava: raspored, limiti i promjena stanja",
+   "link": "https://github.com/ermin1990/Projekat_Marketinska_agencija/issues/13",
+   "zatvoren": false,
+   "osoba": "Kenan Gurda",
+   "stavke": [
+    {
+     "tekst": "Period oglasa mora biti unutar perioda kampanje",
+     "gotovo": false
+    },
+    {
+     "tekst": "Sačuvati cijenu klika koja važi na prvi dan oglasa",
+     "gotovo": false
+    },
+    {
+     "tekst": "Odbiti preklapanje za isti kanal, naslov i kampanju",
+     "gotovo": false
+    },
+    {
+     "tekst": "Zbir limita svih oglasa, osim otkazanih, ne smije preći budžet kampanje",
+     "gotovo": false
+    },
+    {
+     "tekst": "Limit ne može pasti ispod dosadašnje potrošnje",
+     "gotovo": false
+    },
+    {
+     "tekst": "Kopirati oglas za drugi kanal uz novu provjeru cijene, termina i iznosa",
+     "gotovo": false
+    },
+    {
+     "tekst": "Pri premještanju budućeg oglasa ponovo utvrditi cijenu i tražiti potvrdu",
+     "gotovo": false
+    },
+    {
+     "tekst": "Oglasu s učinkom zaključati kanal, početni datum i cijenu",
+     "gotovo": false
+    },
+    {
+     "tekst": "Oglas bez rezultata može se otkazati, a oglas s rezultatima zaključiti uz limit jednak potrošnji",
+     "gotovo": false
+    }
+   ],
+   "ceka": [
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "broj": 14,
+   "naslov": "Dnevni učinak: funkcija provjeriTrosak i ispravke",
+   "link": "https://github.com/ermin1990/Projekat_Marketinska_agencija/issues/14",
+   "zatvoren": false,
+   "osoba": "Muamer Kuralić",
+   "stavke": [
+    {
+     "tekst": "Dozvoliti jedan zapis dnevno po aktivnom oglasu, i to samo tokom njegovog trajanja",
+     "gotovo": false
+    },
+    {
+     "tekst": "Provjeriti da kupovina nema više nego klikova, a klikova više nego prikaza",
+     "gotovo": false
+    },
+    {
+     "tekst": "Trošak računati kao broj klikova puta ugovorena cijena",
+     "gotovo": false
+    },
+    {
+     "tekst": "Provjeriti veličinu brojeva prije množenja",
+     "gotovo": false
+    },
+    {
+     "tekst": "Pri ispravci prvo izuzeti raniji trošak istog zapisa",
+     "gotovo": false
+    },
+    {
+     "tekst": "Ako bi novi zbir premašio limit, zadržati prethodni zapis",
+     "gotovo": false
+    },
+    {
+     "tekst": "Sačuvati napomenu o ispravci",
+     "gotovo": false
+    }
+   ],
+   "ceka": [
+    8,
+    9
+   ]
+  },
+  {
+   "broj": 15,
+   "naslov": "Dnevni učinak: rangiranje kanala i matrica potrošnje",
+   "link": "https://github.com/ermin1990/Projekat_Marketinska_agencija/issues/15",
+   "zatvoren": false,
+   "osoba": "Muamer Kuralić",
+   "stavke": [
+    {
+     "tekst": "Izračunati udio klikova u prikazima iz ukupnih brojeva",
+     "gotovo": false
+    },
+    {
+     "tekst": "Kada nema prikaza, ispisati nema podataka",
+     "gotovo": false
+    },
+    {
+     "tekst": "Rangirati kanale prema ukupnom trošku po kupovini",
+     "gotovo": false
+    },
+    {
+     "tekst": "Pri jednakom trošku prednost dati kanalu s više kupovina",
+     "gotovo": false
+    },
+    {
+     "tekst": "Kanale bez kupovina prikazati odvojeno",
+     "gotovo": false
+    },
+    {
+     "tekst": "Matricu zauzeti pomoću calloc: kanali su redovi, a datumi kolone",
+     "gotovo": false
+    },
+    {
+     "tekst": "Omogućiti prikaz troškova ili broja kupovina",
+     "gotovo": false
+    },
+    {
+     "tekst": "Razlikovati dan bez zapisa od dana s unesenim nulama",
+     "gotovo": false
+    }
+   ],
+   "ceka": [
+    14
+   ]
+  },
+  {
+   "broj": 16,
+   "naslov": "Zajednički izvještaj (opcija 6)",
+   "link": "https://github.com/ermin1990/Projekat_Marketinska_agencija/issues/16",
+   "zatvoren": false,
+   "osoba": "Muamer Kuralić",
+   "stavke": [
+    {
+     "tekst": "Prikazati odobreni, raspoređeni i potrošeni iznos",
+     "gotovo": false
+    },
+    {
+     "tekst": "Omogućiti put od ugovora, preko kampanje i oglasa, do dnevnog zapisa",
+     "gotovo": false
+    },
+    {
+     "tekst": "Uz trošak prikazati račun: broj klikova puta cijena",
+     "gotovo": false
+    },
+    {
+     "tekst": "Prikazati razliku prihoda i troška oglašavanja",
+     "gotovo": false
+    },
+    {
+     "tekst": "Provjeriti ispis kada još nema podataka",
+     "gotovo": false
+    }
+   ],
+   "ceka": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "broj": 17,
+   "naslov": "Izvoz filtriranih zapisa (opcija 7)",
+   "link": "https://github.com/ermin1990/Projekat_Marketinska_agencija/issues/17",
+   "zatvoren": false,
+   "osoba": "Suljo Ćatić",
+   "stavke": [
+    {
+     "tekst": "Ponuditi izbor modula i filtera",
+     "gotovo": false
+    },
+    {
+     "tekst": "Izvesti samo zapise koji odgovaraju filteru",
+     "gotovo": false
+    },
+    {
+     "tekst": "Upisati nazive polja u prvi red i odvojiti polja tabulatorom",
+     "gotovo": false
+    },
+    {
+     "tekst": "Ne prepisati postojeću datoteku bez potvrde",
+     "gotovo": false
+    },
+    {
+     "tekst": "Jasno prijaviti ako datoteka ne može da se napravi",
+     "gotovo": false
+    }
+   ],
+   "ceka": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "broj": 18,
+   "naslov": "Provjera datoteka i veza među zapisima (opcija 8)",
+   "link": "https://github.com/ermin1990/Projekat_Marketinska_agencija/issues/18",
+   "zatvoren": false,
+   "osoba": "Kenan Gurda",
+   "stavke": [
+    {
+     "tekst": "Pronaći duple oznake",
+     "gotovo": false
+    },
+    {
+     "tekst": "Pronaći zapise koji upućuju na nepostojeći ugovor, kampanju, kanal ili oglas",
+     "gotovo": false
+    },
+    {
+     "tekst": "Provjeriti datume, limite i zbirove",
+     "gotovo": false
+    },
+    {
+     "tekst": "Za svaki problem ispisati datoteku i broj reda",
+     "gotovo": false
+    },
+    {
+     "tekst": "Na kraju ispisati broj pronađenih problema",
+     "gotovo": false
+    }
+   ],
+   "ceka": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "broj": 19,
+   "naslov": "Pripremiti probne podatke",
+   "link": "https://github.com/ermin1990/Projekat_Marketinska_agencija/issues/19",
+   "zatvoren": false,
+   "osoba": "svi zajedno",
+   "stavke": [
+    {
+     "tekst": "Ugovor od 1.000 KM za maj 2027.",
+     "gotovo": false
+    },
+    {
+     "tekst": "Kampanja A sa 600 KM i kampanja B sa 400 KM",
+     "gotovo": false
+    },
+    {
+     "tekst": "Oglas 41 u kampanji A, aktivan tokom maja, s limitom od 100 KM i cijenom od 0,40 KM",
+     "gotovo": false
+    },
+    {
+     "tekst": "Dnevni učinak za 12.05.2027: 2.000 prikaza, 100 klikova, 5 kupovina i 150,00 KM prihoda",
+     "gotovo": false
+    },
+    {
+     "tekst": "Datoteke spremiti u mapu probni_podaci",
+     "gotovo": false
+    },
+    {
+     "tekst": "Dodati jednu praznu i jednu namjerno oštećenu datoteku",
+     "gotovo": false
+    }
+   ],
+   "ceka": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "broj": 20,
+   "naslov": "Zajednička proba i evidencija testiranja",
+   "link": "https://github.com/ermin1990/Projekat_Marketinska_agencija/issues/20",
+   "zatvoren": false,
+   "osoba": "svi zajedno",
+   "stavke": [
+    {
+     "tekst": "Provesti svih pet provjera iz tabele u README-u",
+     "gotovo": false
+    },
+    {
+     "tekst": "Provesti jedan povezani postupak kroz svih pet modula",
+     "gotovo": false
+    },
+    {
+     "tekst": "Nakon ponovnog pokretanja uporediti dnevne troškove s izvještajem",
+     "gotovo": false
+    },
+    {
+     "tekst": "Isprobati praznu datoteku i proširenje niza",
+     "gotovo": false
+    },
+    {
+     "tekst": "Isprobati spremanje u nedostupnu mapu",
+     "gotovo": false
+    },
+    {
+     "tekst": "Provjeriti memoriju pomoću valgrind ili -fsanitize=address",
+     "gotovo": false
+    },
+    {
+     "tekst": "Rezultate upisati u docs/testiranje.md: šta smo probali, šta smo očekivali i šta smo dobili",
+     "gotovo": false
+    }
+   ],
+   "ceka": [
+    2,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ]
+  },
+  {
+   "broj": 21,
+   "naslov": "Uputstvo i ZIP arhiva za predaju",
+   "link": "https://github.com/ermin1990/Projekat_Marketinska_agencija/issues/21",
+   "zatvoren": false,
+   "osoba": "Ermin Selimović",
+   "stavke": [
+    {
+     "tekst": "Napisati kratko korisničko uputstvo: kompajliranje, pokretanje i korištenje",
+     "gotovo": false
+    },
+    {
+     "tekst": "Dodati primjere generisanih izvještaja",
+     "gotovo": false
+    },
+    {
+     "tekst": "Provjeriti da nema apsolutnih putanja",
+     "gotovo": false
+    },
+    {
+     "tekst": "Raspakovati arhivu na drugom računaru, kompajlirati i pokrenuti program",
+     "gotovo": false
+    },
+    {
+     "tekst": "Arhivu nazvati Grupa_03_Marketinska_agencija.zip",
+     "gotovo": false
+    }
+   ],
+   "ceka": [
+    16,
+    17,
+    18,
+    20
+   ]
+  },
+  {
+   "broj": 22,
+   "naslov": "Pripremiti se za odbranu",
+   "link": "https://github.com/ermin1990/Projekat_Marketinska_agencija/issues/22",
+   "zatvoren": false,
+   "osoba": "svi zajedno",
+   "stavke": [
+    {
+     "tekst": "Svako prikazuje svoj modul, jednu odbijenu radnju i vezu s drugim modulom",
+     "gotovo": false
+    },
+    {
+     "tekst": "Svako objašnjava pokazivače, strukture i rad s memorijom na primjeru iz svog koda",
+     "gotovo": false
+    },
+    {
+     "tekst": "Uvježbati manju izmjenu koda uživo",
+     "gotovo": false
+    },
+    {
+     "tekst": "Znati objasniti zašto stopu klikova računamo iz ukupnih brojeva, a ne prosjekom dnevnih procenata",
+     "gotovo": false
+    },
+    {
+     "tekst": "Uraditi jednu probnu odbranu",
+     "gotovo": false
+    }
+   ],
+   "ceka": [
+    20
+   ]
+  }
+ ]
+}
