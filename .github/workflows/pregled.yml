@@ -1,0 +1,67 @@
+name: Pregled projekta
+
+on:
+  push:
+    branches: [main]
+  issues:
+    types: [opened, edited, closed, reopened, deleted]
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pregled
+
+jobs:
+  # Pokreće kod s grana, zato ovaj posao smije samo čitati.
+  provjera:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 pregled/provjeri.py stanje.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stanje
+          path: stanje.json
+          retention-days: 3
+
+  # Rezultat upisuje u granu pregled-podaci, odakle ga čita stranica.
+  objava:
+    needs: provjera
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: stanje
+      - name: Upiši novo stanje
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          adresa="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$adresa" pregled-podaci > /dev/null; then
+            git clone -q --depth 1 --branch pregled-podaci "$adresa" grana
+          else
+            git init -q -b pregled-podaci grana
+          fi
+          cp stanje.json grana/stanje.json
+          cd grana
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stanje.json
+          git commit -q -m "Osvježeno stanje projekta"
+          git push -q "$adresa" pregled-podaci
