@@ -9,11 +9,6 @@
 #define DATOTEKA_UCINCI "podaci/ucinak.txt"
 #define PRIVREMENA_DATOTEKA "podaci/ucinak_tmp.txt"
 
-/*void meniUcinak(Podaci *podaci)
-{
-    (void)podaci;
-    printf("\nDnevni učinak oglasa: ovaj dio je još u izradi.\n");
-*/
 
 /*Vraća dužinu teksta(broji do '\0')*/
 static int duzinaTeksta(const char *tekst){
@@ -979,7 +974,124 @@ static void sortiranjeUcinka(Podaci *podaci){
 
 }
 
+void meniUcinak(Podaci *podaci) {
+    int izbor = -1;
 
+    do {
+        printf("\n=== DNEVNI UCINAK OGLASA ===\n");
+        printf("1. Dodaj ucinak\n");
+        printf("2. Pregled svih ucinaka\n");
+        printf("3. Pretraga po ID\n");
+        printf("4. Izmjena ucinka\n");
+        printf("5. Brisanje ucinka\n");
+        printf("6. Filtriranje\n");
+        printf("7. Sortiranje\n");
+        printf("0. Nazad\n");
+
+        if (!ucitajCijeli("Izbor: ", &izbor)) {
+            printf("Neispravan unos.\n");
+            izbor = -1;
+            continue;
+        }
+
+        switch (izbor) {
+            case 1:
+                dodajUcinak(podaci);
+                break;
+            case 2:
+                pregledUcinka(podaci);
+                break;
+            case 3:
+                pretragaUcinka(podaci);
+                break;
+            case 4:
+                izmjenaUcinaka(podaci);
+                break;
+            case 5:
+                brisanjeUcinka(podaci);
+                break;
+            case 6:
+                filtriranjeUcinka(podaci);
+                break;
+            case 7:
+                sortiranjeUcinka(podaci);
+                break;
+            case 0:
+                
+                break;
+            default:
+                printf("Nepostojeca opcija.\n");
+                break;
+        }
+
+    } while (izbor != 0);
+}
+
+/* ---------- ZBIRNI IZVJESTAJ (opcija 6) ---------- */
+
+static void detaljOglasaIzvjestaj(Podaci *podaci){
+    int oglasId;
+    Oglas *oglas;
+    int i;
+    int broj=podaci->ucinci.broj;
+    int nadjeno=0;
+    long ukupnoTrosak=0;
+    int ukupnoKlikovi=0;
+    int ukupnoPrikazi=0;
+    int ukupnoKupovine=0;
+    long ukupnoPrihod=0;
+
+    if(!ucitajCijeli("Unesite ID oglasa:",&oglasId)){
+        printf("Neispravan ID.\n");
+        return;
+        
+    }
+
+    oglas=nadjiOglas(&podaci->oglasi,oglasId);
+    if(oglas==NULL){
+        printf("Oglas ne postoji.\n");
+        return;
+    }
+    printf("\n===Detalj oglasa %d(%s)===\n",oglas->id,oglas->naslov);
+    printf("Kampanja ID: %d\n",oglas->kampanjaId);
+    printf("Kanal: %d (%s)\n", oglas->sifraKanala, nazivKanala(podaci, oglas->sifraKanala));
+    printf("Ugovorena cijena klika: ");
+    ispisiNovac(oglas->cijenaKlika);
+    printf("\nLimit:");
+    ispisiNovac(oglas->limit);
+    printf("\n\nDnevni zapisi:\n");
+
+    for(i=0;i<broj;i++){
+        Ucinak *u=&podaci->ucinci.niz[i];
+        if(u->oglasId==oglasId){
+            long trosak=(long)u->klikovi*oglas->cijenaKlika;
+            nadjeno=1;
+            ukupnoTrosak+=trosak;
+            ukupnoKlikovi+=u->klikovi;
+            ukupnoPrikazi+=u->kupovine;
+            ukupnoPrihod+=u->prihod;
+
+            printf("-");
+            ispisiDatum(u->datum);
+            printf(": prikazi=%d, klikovi=%d, kupovine=%d, prihod=", u->prikazi, u->klikovi, u->kupovine);
+            ispisiNovac(u->prihod);
+            printf(", trosak=%d x ", u->klikovi);
+            ispisiNovac(oglas->cijenaKlika);
+            printf(" = ");
+            ispisiNovac(trosak);
+            printf("\n");
+
+        }
+    }
+    if(nadjeno==0){
+        printf("Nema zapisa za ovaj oglas.\n");
+        return;
+    }
+
+    printf("\nUKUPNO za oglas:\n");
+    printf("Prikazi: %d, Klikovi: %d, Kupovine: %d\n", ukupnoPrikazi, ukupnoKlikovi, ukupnoKupovine);
+
+}
 
 
 
