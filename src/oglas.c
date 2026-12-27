@@ -59,6 +59,49 @@ static Kampanja *kampanja(Podaci *podaci, int id){
     }
     return NULL;
 }
+//pronalazk cijene klik
+long kgCijena(Podaci *podaci, int sifra, Datum pocetak, int ponuda) {
+    ListaKanala kanali = (*podaci).kanali;
+    int datumOglasa = kgDatum(pocetak);
+    int datumCijene = 0;
+    int zadnjiDatum = 0;
+    int dostupanTada = 0;
+    int dostupanSada = 0;
+    long cijena = 0;
+
+    for (size_t i = 0; i < kanali.broj; i++) {
+        Kanal kanal = kanali.niz[i];
+        if (kanal.sifraKanala != sifra) {
+            continue;
+        }
+        int datum = kgDatum(kanal.datumPrimjene);
+        if (datum > zadnjiDatum) {
+            zadnjiDatum = datum;
+            dostupanSada = kanal.dostupan;
+        }
+        if (datum <= datumOglasa && datum > datumCijene) {
+            datumCijene = datum;
+            cijena = kanal.cijenaKlika;
+            dostupanTada = kanal.dostupan;
+        }
+    }
+
+    //dostupnost kanala
+    if (ponuda == 1 && (dostupanTada == 0 || dostupanSada == 0)) {
+        return 0;
+    }
+    return cijena;
+}
+//pronalazk prvog ucimka kanala
+static Ucinak *prviUcinak(Podaci *podaci, int id) {
+    ListaUcinaka ucinci = (*podaci).ucinci;
+    for (size_t i = 0; i < ucinci.broj; i++) {
+        if (ucinci.niz[i].oglasId == id) {
+            return &ucinci.niz[i];
+        }
+    }
+    return NULL;
+}
 
 
 
