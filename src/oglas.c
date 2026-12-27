@@ -102,6 +102,65 @@ static Ucinak *prviUcinak(Podaci *podaci, int id) {
     }
     return NULL;
 }
+//zajednicko funkcija trosak
+#if !defined(TIMSKI_TROSAK) && defined(__APPLE__) && defined(__clang)
+
+extern ProvjeraTroska provjeriTrosak(Podaci *, int, Datum, int)__attribute__((weak_import));
+
+#define KG_OPCIONI_TROSAK
+
+#elif !defined(TIMSKI_TROSAK) && defined(__ELF__) && (defined(__GNUC__) || defined(__clang__))
+
+#pragma weak provjeriTrosak
+#define KG_OPCIONI_TROSAK
+
+#endif
+
+//potrisnja oglasa
+static long potrosnja(Podaci *podaci, Oglas oglas){
+    Ucinak *ucinak=prviUcinak(podaci, oglas.id);
+
+    if(ucinak == NULL){
+        return 0;
+    }
+    #if defined(TIMSKI_TROSAK) || defined(KG_OPCIONI_TROSAK)
+
+    #ifdef KG_OPCIONI_TROSAK
+    if(provjeriTrosak !=NULL)
+    #endif
+    {
+        ProvjeraTroska t=provjeriTrosak(podaci, oglas.id, (*ucinak).datum, (*ucinak).klikovi);
+        if(!t.oglasPostoji || t.noviUkupniTrosak<0) return -1;
+
+        return t.noviUkupniTrosak;
+    }
+    #endif
+#ifndef TIMSKI_TROSAK
+    //obracun potrosnje
+    long zbir = 0;
+    for (size_t i = 0; i < (*podaci).ucinci.broj; i++) {
+        Ucinak dnevni = (*podaci).ucinci.niz[i];
+        if (dnevni.oglasId != oglas.id) {
+            continue;
+        }
+        if (dnevni.klikovi > (LONG_MAX - zbir) / oglas.cijenaKlika) {
+            return -1;
+        }
+        zbir += dnevni.klikovi * oglas.cijenaKlika;
+    }
+    return zbir;
+#endif
+}
+//iznos u km
+static void ispisiKM(long feninzi) {
+    printf("%ld,%02ld KM", feninzi / 100, feninzi % 100);
+}
+//razlog odbija
+static int odbij(const char *razlog) {
+    puts(razlog);
+    return 0;
+}
+
 
 
 
