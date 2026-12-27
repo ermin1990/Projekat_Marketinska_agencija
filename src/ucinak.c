@@ -1068,8 +1068,8 @@ static void detaljOglasaIzvjestaj(Podaci *podaci){
             nadjeno=1;
             ukupnoTrosak+=trosak;
             ukupnoKlikovi+=u->klikovi;
-            ukupnoPrikazi+=u->kupovine;
-            ukupnoPrihod+=u->prihod;
+            ukupnoPrikazi+=u->prikazi;
+            ukupnoKupovine+=u->kupovine;
 
             printf("-");
             ispisiDatum(u->datum);
@@ -1090,8 +1090,405 @@ static void detaljOglasaIzvjestaj(Podaci *podaci){
 
     printf("\nUKUPNO za oglas:\n");
     printf("Prikazi: %d, Klikovi: %d, Kupovine: %d\n", ukupnoPrikazi, ukupnoKlikovi, ukupnoKupovine);
+    printf("Ukupan trosak:");
+    ispisiNovac(ukupnoTrosak);
+    printf("\nUkupan prihod:");
+    ispisiNovac(ukupnoPrihod);
+    printf("\nRazlika prihod-trosak:");
+    ispisiNovac(ukupnoPrihod-ukupnoTrosak);
+    printf("\nPreostali limit:");
+    ispisiNovac(oglas->limit-ukupnoTrosak);
+    printf("\n");
+
+    if(ukupnoPrikazi>0){
+        long stopa=((long)ukupnoKlikovi *10000)/ukupnoPrikazi;
+        printf("Stopa klikova(ukupno klikovi/prikazi):%ld.%02ld %%\n",stopa /100,stopa%100);   
+    }else{
+        printf("Stopa klikova:nema podataka\n");
+    }
+
+    if (ukupnoKupovine > 0) {
+        printf("Trosak po kupovini: ");
+        ispisiNovac(ukupnoTrosak / ukupnoKupovine);
+        printf("\n");
+    } else {
+        printf("Trosak po kupovini: nema kupovina.\n");
+    }
 
 }
+
+static void pregledIzvjestaj(Podaci *podaci){
+    int i,j;
+    int brojKampanja= podaci->kampanje.broj;
+    int brojOglasa=podaci->oglasi.broj;
+
+    printf("\n===Pregled kampanja i oglasa===\n");
+    if(brojKampanja==0){
+        printf("Nema kampanja.\n");
+        return;
+    }
+
+    for(i=0;i<brojKampanja;i++){
+        Kampanja *kmp=&podaci->kampanje.niz[i];
+        long trosakKampanje=0;
+
+        printf("\nKampanja %d: %s (ugovor %d, budzet: ", kmp->id, kmp->naziv, kmp->ugovorId);
+        ispisiNovac(kmp->budzet);
+        printf(")\n");
+
+
+        for(j=0;j<brojOglasa;j++){
+            Oglas *o=&podaci->oglasi.niz[j];
+            if(o->kampanjaId ==kmp->id){
+                long trosak=trosakOglasa(podaci,o->id);
+                trosakKampanje +=trosak;
+                printf("  Oglas %d (%s), kanal %d, limit ", o->id, o->naslov, o->sifraKanala);
+                ispisiNovac(o->limit);
+                printf(", potroseno ");
+                ispisiNovac(trosak);
+                printf(", preostalo ");
+                ispisiNovac(o->limit - trosak);
+                printf("\n");
+            }
+        }
+         printf(" UKUPAN TROSAK KAMPANJE: ");
+         ispisiNovac(trosakKampanje);
+         printf("\n");
+    }
+}
+
+static void rangiranjeKanala(Podaci *podaci){
+    int maxKanala = 100;
+    int *sifre;
+    long *troskovi;
+    int *kupovine;
+    int brojKanala = 0;
+    int brojOglasa = podaci->oglasi.broj;
+    int brojUcinaka = podaci->ucinci.broj;
+    int i, j, k;
+
+    if(brojOglasa==0){
+        printf("Nema oglasa za rangiranje.\n");
+        return;
+    }
+
+    sifre=(int*)malloc(maxKanala*sizeof(int));
+    troskovi=(long*)malloc(maxKanala *sizeof(long));
+    kupovine=(int*)malloc(maxKanala *sizeof(int));
+    if(sifre == NULL || troskovi == NULL || kupovine == NULL){
+        printf("Greska:nema dovoljno memorije.\n");
+        free(sifre);
+        free(troskovi);
+        free(kupovine);
+        return;  
+    }
+    for(k=0;k<maxKanala;k++){
+        sifre[k]=0;
+        troskovi[k]=0;
+        kupovine[k]=0;
+    }
+    for(i=0;i<brojOglasa;i++){
+        Oglas *o=&podaci->oglasi.niz[i];
+        int indeks=-1;
+        for(k=0;k<brojKanala;k++){
+            if(sifre[k]==o->sifraKanala){
+                indeks=k;
+                break;
+            }
+        }
+
+        if (indeks == -1) {
+            if (brojKanala >= maxKanala) continue;
+            indeks = brojKanala;
+            sifre[indeks] = o->sifraKanala;
+            brojKanala++;
+        }
+
+        for (j = 0; j < brojUcinaka; j++) {
+            if (podaci->ucinci.niz[j].oglasId == o->id) {
+                troskovi[indeks] += (long)podaci->ucinci.niz[j].klikovi * o->cijenaKlika;
+                kupovine[indeks] += podaci->ucinci.niz[j].kupovine;
+            }
+        }
+    }
+
+     for(i=0;i<brojKanala-1;i++){
+        for(j=0;j<brojKanala-1-i;j++){
+            int zamijeni=0;
+            int aIma=kupovine[j]>0;
+            int bIma=kupovine[j+1]>0;
+
+            if(aIma && bIma){
+                long ta=troskovi[j]/kupovine[j];
+                long tb=troskovi[j+1]/kupovine[j+1];
+                if(ta>tb)zamijeni=1;
+                else if(ta==tb && kupovine[j]<kupovine[j+1])zamijeni=1;
+            }else if(!aIma && bIma){
+                zamijeni=1;
+            }
+            if(zamijeni==1){
+                int ts=sifre[j];
+                long tt=troskovi[j];
+                int tk=kupovine[j];
+                sifre[j]=sifre[j+1];
+                troskovi[j]=troskovi[j+1];
+                kupovine[j]=kupovine[j+1];
+                sifre[j+1]=ts;
+                troskovi[j+1]=tt;
+                kupovine[j+1]=tk;
+
+            }
+
+        }
+     }
+
+     printf("\n=== Rangiranje kanala po trosku po kupovini ===\n");
+    printf("Kanali sa kupovinama:\n");
+    for (k = 0; k < brojKanala; k++) {
+        if (kupovine[k] > 0) {
+            printf("- Kanal %d (%s): trosak ", sifre[k], nazivKanala(podaci, sifre[k]));
+            ispisiNovac(troskovi[k]);
+            printf(", kupovine %d, trosak po kupovini ", kupovine[k]);
+            ispisiNovac(troskovi[k] / kupovine[k]);
+            printf("\n");
+        }
+    }
+    printf("\nKanali bez kupovina (odvojeno):\n");
+    for (k = 0; k < brojKanala; k++) {
+        if (kupovine[k] == 0) {
+            printf("- Kanal %d (%s): trosak ", sifre[k], nazivKanala(podaci, sifre[k]));
+            ispisiNovac(troskovi[k]);
+            printf(", kupovine 0, trosak po kupovini: N/A\n");
+        }
+    }
+
+    free(sifre);
+    free(troskovi);
+    free(kupovine);  
+}
+
+static Datum sljedeciDan(Datum d){
+    Datum novi=d;
+    novi.dan++;
+
+    if(!datumIspravan(novi)){
+        novi.dan=1;
+        novi.mjesec++;
+        if(novi.mjesec>12){
+            novi.mjesec=1;
+            novi.godina++;
+        }
+    }
+    return novi;
+}
+
+static void matricaPotrosnje(Podaci *podaci) {
+    Datum od, doDatuma, tmp;
+    int brojDana = 0;
+    int brojKanala = 0;
+    int maxKanala = 100;
+    int *sifre;
+    long **matricaTrosak;
+    long **matricaKupovine;
+    int **imaZapisa;
+    int brojOglasa = podaci->oglasi.broj;
+    int brojUcinaka = podaci->ucinci.broj;
+    int i, k, d, izbor;
+
+    printf("\n=== MATRICA POTROSNJE I REZULTATA ===\n");
+    if (!ucitajDatum("Pocetni datum(dd.mm.gggg):", &od) || !datumIspravan(od)) {
+        printf("Neispravan datum.\n");
+        return;
+    }
+    if (!ucitajDatum("Krajnji datum(dd.mm.gggg):", &doDatuma) || !datumIspravan(doDatuma)) {
+        printf("Neispravan datum.\n");
+        return;
+    }
+    if (uporediDatume(od, doDatuma) > 0) {
+        printf("Pocetni datum je poslije krajnjeg.\n");
+        return;
+    }
+
+    printf("Prikaz: 1 = trosak (KM), 2 = broj kupovina\n");
+    if (!ucitajCijeli("Izbor: ", &izbor) || (izbor != 1 && izbor != 2)) {
+        printf("Neispravan izbor.\n");
+        return;
+    }
+
+    tmp = od;
+    while (uporediDatume(tmp, doDatuma) <= 0 && brojDana < 31) {
+        brojDana++;
+        tmp = sljedeciDan(tmp);
+    }
+    if (brojDana <= 0) {
+        printf("Period nema dana.\n");
+        return;
+    }
+    if (uporediDatume(tmp, doDatuma) <= 0) {
+        printf("Period je prevelik za matricu (maks 31 dan).\n");
+        return;
+    }
+
+    sifre = (int *)malloc(maxKanala * sizeof(int));
+    if (sifre == NULL) {
+        printf("Greska memorije.\n");
+        return;
+    }
+
+    /* skupi kanale iz oglasa */
+    for (i = 0; i < brojOglasa; i++) {
+        int s = podaci->oglasi.niz[i].sifraKanala;
+        int postoji = 0;
+
+        for (k = 0; k < brojKanala; k++) {
+            if (sifre[k] == s) {
+                postoji = 1;
+                break;
+            }
+        }
+
+        if (postoji == 0 && brojKanala < maxKanala) {
+            sifre[brojKanala++] = s;
+        }
+    }
+
+    if (brojKanala == 0) {
+        printf("Nema kanala/oglasa za matricu.\n");
+        free(sifre);
+        return;
+    }
+
+    matricaTrosak = (long **)malloc(brojKanala * sizeof(long *));
+    matricaKupovine = (long **)malloc(brojKanala * sizeof(long *));
+    imaZapisa = (int **)malloc(brojKanala * sizeof(int *));
+    if (matricaTrosak == NULL || matricaKupovine == NULL || imaZapisa == NULL) {
+        printf("Greska memorije.\n");
+        free(sifre);
+        free(matricaTrosak);
+        free(matricaKupovine);
+        free(imaZapisa);
+        return;
+    }
+
+    for (k = 0; k < brojKanala; k++) {
+        matricaTrosak[k] = (long *)calloc(brojDana, sizeof(long));
+        matricaKupovine[k] = (long *)calloc(brojDana, sizeof(long));
+        imaZapisa[k] = (int *)calloc(brojDana, sizeof(int));
+        if (matricaTrosak[k] == NULL || matricaKupovine[k] == NULL || imaZapisa[k] == NULL) {
+            printf("Greska memorije.\n");
+            return;
+        }
+    }
+
+    /* popuni matricu */
+    for (i = 0; i < brojUcinaka; i++) {
+        Ucinak *u = &podaci->ucinci.niz[i];
+        Oglas *o = nadjiOglas(&podaci->oglasi, u->oglasId);
+        int red = -1;
+        int kolona = 0;
+
+        if (o == NULL) continue;
+        if (!datumUPeriodu(u->datum, od, doDatuma)) continue;
+
+        for (k = 0; k < brojKanala; k++) {
+            if (sifre[k] == o->sifraKanala) {
+                red = k;
+                break;
+            }
+        }
+        if (red == -1) continue;
+
+        tmp = od;
+        kolona = 0;
+        while (uporediDatume(tmp, u->datum) < 0 && kolona < brojDana - 1) {
+            tmp = sljedeciDan(tmp);
+            kolona++;
+        }
+
+        matricaTrosak[red][kolona] += (long)u->klikovi * o->cijenaKlika;
+        matricaKupovine[red][kolona] += u->kupovine;
+        imaZapisa[red][kolona] = 1;
+    }
+
+    printf("\nMatrica(%s)\n", izbor == 1 ? "trosak" : "kupovine");
+    printf("'-' = nema zapisa, '0' = unesen je 0\n\n");
+
+    for (k = 0; k < brojKanala; k++) {
+        tmp = od;
+        printf("Kanal %d(%s):\n", sifre[k], nazivKanala(podaci, sifre[k]));
+        for (d = 0; d < brojDana; d++) {
+            printf("  ");
+            ispisiDatum(tmp);
+            printf(" -> ");
+            if (imaZapisa[k][d] == 0) {
+                printf("-\n");
+            } else if (izbor == 1) {
+                ispisiNovac(matricaTrosak[k][d]);
+                printf("\n");
+            } else {
+                printf("%ld\n", matricaKupovine[k][d]);
+            }
+            tmp = sljedeciDan(tmp);
+        }
+    }
+
+    for (k = 0; k < brojKanala; k++) {
+        free(matricaTrosak[k]);
+        free(matricaKupovine[k]);
+        free(imaZapisa[k]);
+    }
+    free(matricaTrosak);
+    free(matricaKupovine);
+    free(imaZapisa);
+    free(sifre);
+}
+
+void zbirniIzvjestaj(Podaci *podaci){
+    int izbor= -1;
+
+    do{
+        printf("\n=== ZBIRNI IZVJESTAJ ===\n");
+        printf("1. Pregled kampanja i oglasa\n");
+        printf("2. Detalj oglasa (obracun po danima)\n");
+        printf("3. Rangiranje kanala po trosku po kupovini\n");
+        printf("4. Matrica potrosnje i rezultata\n");
+        printf("0. Nazad\n");
+
+        if(!ucitajCijeli("Izbor:",&izbor)){
+            printf("Neispravan unos.\n"),
+            izbor=-1;
+            continue; 
+        }
+
+        switch(izbor){
+            case 1:
+                pregledIzvjestaj(podaci);
+                break;
+            case 2:
+                detaljOglasaIzvjestaj(podaci);
+                break;
+            case 3:
+                rangiranjeKanala(podaci);
+                break;
+            case 4:
+                matricaPotrosnje(podaci);
+                break;
+            case 0:
+                /*nazad*/
+                break;
+            default:
+                printf("Nepostojeca opcija.\n");
+                break;
+            
+        }
+
+    }while(izbor!=0);
+}
+
+
+
+
+
 
 
 
