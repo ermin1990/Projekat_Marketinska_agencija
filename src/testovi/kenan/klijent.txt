@@ -1,2 +1,2 @@
-id	sifraKlijenta	naziv	kontakt	djelatnost	brojUgovora	pocetak	kraj	vrijednost	stanje
-1	1	K	Tel	Fest	U1	20270501	20270531	100000	0
+id	sifraKlijenta	naziv	kontakt	djelatnost	brojUgovora	pocetakDan	pocetakMjesec	pocetakGodina	krajDan	krajMjesec	krajGodina	vrijednost	stanje
+1	1	Festival	info@festival.ba	Marketing	U1	1	5	2027	31	5	2027	100000	0

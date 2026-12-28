@@ -1,2 +1,2 @@
-id	kampanjaId	sifraKanala	naslov	pocetak	kraj	cijenaKlika	limit	stanje
-41	1	1	Festival	20270501	20270531	40	10000	1
+id	kampanjaId	sifraKanala	naslov	pocetakDan	pocetakMjesec	pocetakGodina	krajDan	krajMjesec	krajGodina	cijenaKlika	limit	stanje
+41	1	1	Festival	1	5	2027	31	5	2027	40	10000	1
