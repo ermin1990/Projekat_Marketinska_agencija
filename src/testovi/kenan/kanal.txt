@@ -1,4 +1,4 @@
-id	sifraKanala	naziv	vrstaMedija	ciljnaPublika	cijenaKlika	datumPrimjene	dostupan
-1	1	FB	Web	Svi	40	20270501	1
-2	2	IG	Web	Svi	50	20270501	1
-3	1	FB	Web	Svi	50	20270515	1
+id	sifraKanala	naziv	vrstaMedija	ciljnaPublika	cijenaKlika	datumDan	datumMjesec	datumGodina	dostupan
+1	1	Facebook	Online	Svi	40	1	5	2027	1
+2	2	Instagram	Online	Mladi	50	1	5	2027	1
+3	1	Facebook	Online	Svi	50	15	5	2027	1
