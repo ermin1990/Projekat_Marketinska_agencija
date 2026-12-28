@@ -20,6 +20,8 @@ static void dodajUgovor(Podaci *podaci){
     (void)podaci;
     printf("\n--- DODAVANJE UGOVORA ---\n");
 
+    printf("\nNovi tekst");
+
     
 
     if(!procitajTekst("Naziv klijenta: ", novi.naziv, sizeof(novi.naziv))){
