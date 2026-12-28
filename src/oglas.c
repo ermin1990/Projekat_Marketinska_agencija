@@ -2,6 +2,8 @@
 #include "provjera.h"
 #include "ucinak.h"
 #include "unos.h"
+#include "kampanja.h"
+#include "datoteke.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -50,14 +52,7 @@ long zbirLimita(ListaOglasa *lista, int kampanjaId){
 }
 //pretraga po id
 static Kampanja *kampanja(Podaci *podaci, int id){
-    ListaKampanja kampanje=(*podaci).kampanje;
-
-    for(size_t i=0; i<kampanje.broj; i++){
-        if(kampanje.niz[i].id == id){
-            return &kampanje.niz[i];
-        }
-    }
-    return NULL;
+   return nadjiKampanju(&(*podaci).kampanje, id);
 }
 //pronalazk cijene klik
 long kgCijena(Podaci *podaci, int sifra, Datum pocetak, int ponuda) {
@@ -290,8 +285,11 @@ if(oglas.limit != trosak || prviUcinak(podaci, oglas.id)==NULL){
 //prikaz pojedinacnog oglasa
 static void prikazi(Oglas oglas) {
     const char *stanja[] = {"planiran", "aktivan", "zavrsen", "otkazan"};
-    printf("#%d | %s | kampanja %d | kanal %d | %08d - %08d | klik ",
-           oglas.id, oglas.naslov, oglas.kampanjaId, oglas.sifraKanala, kgDatum(oglas.pocetak), kgDatum(oglas.kraj));
+    printf("#%d | %s | kampanja %d | kanal %d | ", oglas.id, oglas.naslov, oglas.kampanjaId, oglas.sifraKanala);
+    ispisiDatum(oglas.pocetak);
+    printf(" - ");
+    ispisiDatum(oglas.kraj);
+    printf(" | klik ");
     ispisiKM(oglas.cijenaKlika);
     printf(" | limit ");
     ispisiKM(oglas.limit);
@@ -388,27 +386,7 @@ static int ucitajBroj(const char *poruka, int min, int max, int *broj) {
     }
     return 0;
 }
-//unos i provjera datuma
-static int unesiDan(const char *poruka, Datum *datum){
-    int broj;
-    while(ucitajBroj(poruka, 10000101, 99991231, &broj)){
-        //ispravnost datuma
-        if(kgDan(broj)){
-            Datum uneseni;
 
-            //razdvajanje dan mjesec god
-            uneseni.dan=broj%100;
-            uneseni.mjesec=(broj/100)%100;
-            uneseni.godina=broj/10000;
-            *datum=uneseni;
-
-            return 1;
-
-        }
-        puts("Datum ne postoji");
-    }
-    return 0;
-}
 //uns noca
 static int iznos(long *limit){
     char tekst[DUZINA_TEKSTA];
@@ -485,10 +463,36 @@ static int potvrda(const char *pitanje) {
 //zajednicka funkcija za unos
 static int ucitajRed(const char *poruka, char *tekst) { return unesiTekst(poruka, tekst, DUZINA_TEKSTA); }
 static int ucitajBroj(const char *poruka, int min, int max, int *broj) { return unesiBroj(poruka, min, max, broj); }
-static int unesiDan(const char *poruka, Datum *datum) { return unesiDatum(poruka, datum); }
 static int iznos(long *broj) { return unesiIznos("Limit u KM", broj); }
 static int potvrda(const char *poruka) { return potvrdi(poruka); }
 #endif
+//unos dat ddmmggg
+static int unesiDan(const char *poruka, Datum *datum){
+    char tekst[DUZINA_TEKSTA];
+    while(ucitajRed(poruka, tekst)){
+        if(!strcmp(tekst, "!")) return 0;
+        if(strlen(tekst)!=10 || tekst[2] !='.' || tekst[5] !='.'){
+            puts("Unesite datum kao DD.MM.GGGG. ");
+            continue;
+        }
+        int ispravno=1;
+        for(int i=0; i<10; i++){
+            if(i !=2 && i !=5 && (tekst[i]<'0' || tekst[i]>'9')){
+                ispravno=0;
+                break;
+            }
+        }
+        tekst[2]=tekst[5]='\0';
+        long d, m, g;
+        if(ispravno && kgBroj(tekst, 1, 31, &d) && kgBroj(tekst+3, 1, 12, &m) && kgBroj(tekst+6, 1000, 9999, &g) && kgDan(g*10000+m*100+d)){
+            Datum uneseni={(int)d, (int)m, (int)g};
+            *datum=uneseni;
+            return 1;
+        }
+        puts("Datum ne postoji ili format nije ispravan");
+    }
+    return 0;
+}
 //prov buduceg dat
 static int buduci(Datum datum) {
     //trenutno vrijeme racunara
@@ -585,6 +589,13 @@ static void potvrdiPromjenu(Podaci *podaci, Oglas oglas, const char *radnja, int
             return;
         }
     }
+    if((*podaci).imaIzmjena){
+        if(!potvrda("Prvo sacuvati sve zajednicke izmjene (d/n)")) return;
+        if(!sacuvajSve(podaci)){
+            puts("Zajednicko spremanje nije uspjelo");
+            return;
+        }
+    }
     if(kgPotvrdi(&(*podaci).oglasi, oglas, radnja, brisi)){
         puts("Spremljeno");
     }else{
@@ -618,7 +629,11 @@ static void dodajOglas(Podaci *podaci, Oglas *izvor) {
                 continue;
             }
             //podaci kampanje
-            printf("%d %s | %d - %d | slobodno ", odabranaKampanja.id, odabranaKampanja.naziv, kgDatum(odabranaKampanja.pocetak), kgDatum(odabranaKampanja.kraj));
+            printf("%d %s | ", odabranaKampanja.id, odabranaKampanja.naziv);
+            ispisiDatum(odabranaKampanja.pocetak);
+            printf(" - ");
+            ispisiDatum(odabranaKampanja.kraj);
+            printf(" | slobodno ");
             //preostali budzet
             ispisiKM(odabranaKampanja.budzet - zbirLimita(&(*podaci).oglasi, odabranaKampanja.id));
             puts("");
@@ -637,7 +652,7 @@ static void dodajOglas(Podaci *podaci, Oglas *izvor) {
         if (!ucitajRed("Naslov", oglas.naslov)) {
             return;
         }
-        if (!unesiDan("Pocetak GGGGMMDD", &oglas.pocetak) || !unesiDan("Kraj GGGGMMDD", &oglas.kraj)) {
+        if (!unesiDan("Pocetak DD.MM.GGGG", &oglas.pocetak) || !unesiDan("Kraj DD.MM.GGGG", &oglas.kraj)) {
             return;
         }
     }
@@ -692,7 +707,7 @@ static void izmijeni(Podaci *podaci, Oglas oglas) {
             break;
             //izmjena zavrsnog datuma
         case 3:
-            if (!unesiDan("Novi kraj GGGGMMDD", &oglas.kraj)) {
+            if (!unesiDan("Novi kraj DD.MM.GGGG", &oglas.kraj)) {
                 return;
             }
             break;
@@ -703,7 +718,7 @@ static void izmijeni(Podaci *podaci, Oglas oglas) {
                 return;
             }
             //novi pocetni datum
-            if(!unesiDan("Novi pocetak GGGGMMDD", &oglas.pocetak)){
+            if(!unesiDan("Novi pocetak DD.MM.GGGG", &oglas.pocetak)){
                 return;
             }
             //provjera datum u buduc
@@ -833,20 +848,7 @@ static void podmeni(Podaci *podaci) {
     }
 }
 void meniOglasi(Podaci *podaci){
-    if((*podaci).imaIzmjena){
-        puts("Prvo spremite zajednicke izmjene");
-        return;
+    if(kgProvjeri(podaci)){
+        podmeni(podaci);
     }
-    //da li su zajednicki podaci ucitani
-    if((*podaci).kampanje.niz || (*podaci).oglasi.niz || (*podaci).klijenti.niz || (*podaci).kanali.niz || (*podaci).ucinci.niz){
-        if(kgProvjeri(podaci)){
-            podmeni(podaci);
-        }
-        return;
-    }
-    Podaci lokalni={0};
-    if(kgUcitaj(&lokalni)){
-        podmeni(&lokalni);
-    }
-    kgOslobodi(&lokalni);
 }
