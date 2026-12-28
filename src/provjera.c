@@ -26,21 +26,21 @@ static const char *naslov[]={
 
     //klijenti
     "id\tsifraKlijenta\tnaziv\tkontakt\tdjelatnost\t"
-    "brojUgovora\tpocetak\tkraj\tvrijednost\tstanje",
+    "brojUgovora\tpocetakDan\tpocetakMjesec\tpocetakGodina\tkrajDan\tkrajMjesec\tkrajGodina\tvrijednost\tstanje",
 
     //kampanje
-    "id\tugovorId\tnaziv\tcilj\tpocetak\tkraj\tbudzet\tstanje",
+    "id\tugovorId\tnaziv\tcilj\tpocetakDan\tpocetakMjesec\tpocetakGodina\tkrajDan\tkrajMjesec\tkrajGodina\tbudzet\tstanje",
 
     //kanali
     "id\tsifraKanala\tnaziv\tvrstaMedija\tciljnaPublika\t"
-    "cijenaKlika\tdatumPrimjene\tdostupan",
+    "cijenaKlika\tdatumDan\tdatumkMjesec\tdatumGodina\tdostupan",
 
     //oglasi
-    "id\tkampanjaId\tsifraKanala\tnaslov\tpocetak\tkraj\t"
+    "id\tkampanjaId\tsifraKanala\tnaslov\tpocetakDan\tpocetakMjesec\tpocetakGodina\tkrajDan\tkrajMjesec\tkrajGodina"
     "cijenaKlika\tlimit\tstanje",
 
     //dnevni ucinak
-    "id\toglasId\tdatum\tprikazi\tklikovi\tkupovine\tprihod\tnapomena",
+    "id\toglasId\tdatumDan\tdatumMjesec\tdatumGodina\tprikazi\tklikovi\tkupovine\tprihod\tnapomena",
 
     //historija oglasa
     "radnja\tid\tkampanjaId\tsifraKanala\tnaslov\tpocetak\t"
@@ -321,6 +321,65 @@ strcpy(u.djelatnost, tekst[4]);
     return 1;
 }
 //citanje datoteke
+//Tri kolone datuma pretvaramo u interni GGGGMMDD
+static int normalizuj(char *red, int tip) {
+    char *polje[14];
+    char kopija[1024];
+    int n = 1;
+    int kolone[] = {14, 12, 10, 13, 10};
+    int prviDatum[] = {6, 4, 6, 4, 2};
+    int drugiDatum[] = {9, 7, -1, 7, -1};
+
+    strcpy(kopija, red);
+    polje[0] = kopija;
+
+    for (size_t i = 0; kopija[i]; i++) {
+        if (kopija[i] == '\t') {
+            if (n == kolone[tip]) return 0;
+            kopija[i] = '\0';
+            polje[n++] = &kopija[i + 1];
+        }
+    }
+
+    if (n != kolone[tip]) return 0;
+
+    size_t duzina = 0;
+    red[0] = '\0';
+
+    for (int i = 0; i < n; i++) {
+        int upis;
+
+        if (i == prviDatum[tip] || i == drugiDatum[tip]) {
+            long d, m, g;
+
+            if (!kgBroj(polje[i], 1, 31, &d) ||
+                !kgBroj(polje[i+1], 1, 12, &m) ||
+                !kgBroj(polje[i+2], 1000, 9999, &g)) return 0;
+
+            long datumBroj = g * 10000 + m * 100 + d;
+
+            if (!kgDan(datumBroj)) return 0;
+
+            upis = snprintf(red+duzina, 1024-duzina, "%s%08ld",
+                            i ? "\t" : "", datumBroj);
+
+            i += 2;
+        } else {
+            const char *tekst = polje[i];
+
+            if (tip == 4 && i == n-1 && !*tekst) tekst = "-";
+
+            upis = snprintf(red+duzina, 1024-duzina, "%s%s",
+                            i ? "\t" : "", tekst);
+        }
+
+        if (upis < 0 || (size_t)upis >= 1024-duzina) return 0;
+
+        duzina += (size_t)upis;
+    }
+
+    return 1;
+}
 static int citaj(Podaci *p, int tip, const char *ime, int *zadnji) {
     FILE *f = fopen(ime, "r");
     if (!f) {
@@ -339,7 +398,7 @@ while(fgets(red, sizeof red, f)){
     size_t n=strlen(red);
     if(n && red[n-1]=='\r') red[n-1]=0;
     if(br==1)ok=strcmp(red, naslov[tip])==0;
-    else ok=zapis(p, tip, red, zadnji);
+    else ok=(tip==5 || normalizuj(red, tip)) && zapis(p, tip, red, zadnji);
     if(!ok)break;
 }
 if(ferror(f)||!feof(f)||br==0)ok=0;
@@ -349,6 +408,9 @@ if(!ok) printf("%s red %zu: ostecen zapis, zaglavlje ili nedovoljno memorije\n",
 return ok;
 }
 int ucitajOglase(ListaOglasa *lista, const char *putanja){
+    FILE *f=fopen(putanja, "r");
+    if(!f) return errno == ENOENT && (*lista).broj ==0;
+    if(fclose(f)) return 0;
     Podaci p={0};
     if(!citaj(&p, 3, putanja, NULL)){
         free(p.oglasi.niz);
@@ -555,6 +617,7 @@ int kgProvjeri(Podaci *podaci) {
 }
 
 int kgId(ListaOglasa *lista) {
+    if (!pripremi()) return 0;
     int max = 0;
     if (!citaj(NULL, 5, put[5], &max)) return 0;
     for (size_t i = 0; i < (*lista).broj; i++)
@@ -586,6 +649,14 @@ return 1;
 return rename(izvor, cilj)==0;
 #endif
 }
+
+static int ispisiOglas(FILE *f, Oglas o) {
+    return fprintf(f, "%d\t%d\t%d\t%s\t%d\t%d\t%d\t%d\t%d\t%d\t%ld\t%ld\t%d\n",
+        o.id, o.kampanjaId, o.sifraKanala, o.naslov,
+        o.pocetak.dan, o.pocetak.mjesec, o.pocetak.godina,
+        o.kraj.dan, o.kraj.mjesec, o.kraj.godina,
+        o.cijenaKlika, o.limit, o.stanje) > 0;
+}
 //cuvanje ogkasa u datoreku
 int sacuvajOglase(ListaOglasa *lista, const char *ime){
     char tmp[512];
@@ -594,7 +665,7 @@ int sacuvajOglase(ListaOglasa *lista, const char *ime){
     FILE *f=fopen(tmp, "wx");
     if(!f) return 0;
     int ok=fprintf(f, "%s\n", naslov[3])>0;
-    for(size_t i=0; ok && i<(*lista).broj; i++)ok=ispisi(f,(*lista).niz[i]);
+    for(size_t i=0; ok && i<(*lista).broj; i++)ok=ispisiOglas(f,(*lista).niz[i]);
     if(fclose(f))ok=0;
     if(ok && zamijeni(tmp, ime)) return 1;
     remove(tmp);
