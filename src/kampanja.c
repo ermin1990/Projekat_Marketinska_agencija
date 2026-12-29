@@ -448,6 +448,62 @@ static int ucitajRedove (FILE *datoteka, ListaKampanja *lista)
             return 1;
         }
 
+        /*-------OGLASI KAMPANJE-----------*/
+
+        //Broj svih oglasa koji pripadaju kampanji//
+
+        static int brojOglasaKampanje(Podaci *podaci, int kampanjaId)
+        {
+            int broj = 0; 
+            
+            for (size_t i=0; i<podaci -> oglasi.broj; i++)
+            {
+                if ( podaci -> oglasi.niz[i].kampanjaId == kampanjaId)
+                {
+                    broj++;
+                }
+            }
+            return broj;
+        }
+
+     //Broj oglasa kampanje koji nisu ni zavrseni ni otkazani//
+     
+     static int brojOtvorenihOglasa(Podaci *podaci, int kampanjaId)
+     {
+        int broj = 0;
+
+        for (size_t i=0; i<podaci->oglasi.broj; i++)
+        {
+            Oglas *o = &podaci -> oglasi.niz[i];
+            if (o->kampanjaId == kampanjaId && (o->stanje == OGLAS_PLANIRAN || o->stanje == OGLAS_AKTIVAN))
+            {
+                broj++;
+            }
+        }
+    return broj; 
+}
+
+//Vraca 1 ako svi oglasi kampanje (osim otkazanih) ostaju unutar novog perioda//
+
+static int oglasiSuUnutarPerioda (Podaci *podaci, int kampanjaId, Datum pocetka, Datum kraja)
+{
+    for (size_t i=0; i<podaci->oglasi.broj; i++)
+    {
+        Oglas *o = &podaci -> oglasi.niz[i];
+        if (o -> kampanjaId == kampanjaId && o -> stanje != OGLAS_OTKAZAN)
+    }
+if (uporediDatume(o -> pocetak, pocetak) < 0 || uporediDatume (o->kraj, kraj) > 0)
+{
+    printf("Oglas %d bi izasao iz perioda kampanje.\n", o->id);
+    return 0;
+}
+}
+}
+return 1;
+}
+
+
+
 
 
 
