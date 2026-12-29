@@ -385,5 +385,5 @@ void prikaziIzvjestaj(Podaci *podaci) {
             case 0: break;
             default: printf("Nepostojeca opcija.\n"); break;
         }
-    } while (izbor != 0);
+    } while (izbor!=0);
 }
