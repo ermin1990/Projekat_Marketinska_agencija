@@ -203,25 +203,6 @@ static int potvrda(const char*poruka){
 }
 
 
-static Kanal *nadjiKanal(Podaci *podaci, int sifraKanala) {
-    int i;
-    int brojKanala = podaci->kanali.broj;
-    for (i = 0; i < brojKanala; i++) {
-        if (podaci->kanali.niz[i].sifraKanala == sifraKanala) {
-            return &podaci->kanali.niz[i];
-        }
-    }
-    return NULL;
-}
-
-static const char*nazivKanala(Podaci *podaci,int sifraKanala){
-    Kanal *k=nadjiKanal(podaci,sifraKanala);
-    if(k==NULL){
-        return "Nepoznat kanal";
-    }
-    return k->naziv;
-}
-
 static int nadjiIndeksUcinka(ListaUcinaka*lista,int id){
     int i;
     int broj=lista->broj;
