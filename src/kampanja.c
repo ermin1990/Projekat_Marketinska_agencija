@@ -386,7 +386,70 @@ static int ucitajRedove (FILE *datoteka, ListaKampanja *lista)
             return 1;
         }
 
-        
+        /*-------SPREMANJE U DATOTEKU---------*/
+
+        //Sprema kampanje prvo u privremenu datoteku (.tmp) pa je tek onda preimenuje. 
+        //AKo spremanje ne uspije, stara datoteka ostaje netaknuta. Vraca 1 ako je uspjelo
+
+        int sacuvajKampanje(ListaKampanja *lista, const char *putanja)
+        {
+            char privremena[256];
+            FILE *datoteka;
+            int uspjelo = 1; 
+
+            if (strlen(putanja) > 200)
+            {
+                printf("Putanja je preduga. \n");
+                return 0;
+            }
+
+            strcpy(privremena, putanja);
+            strcat(privremena, ".tmp");
+
+            datoteka = fopen (privremena, "w");
+            if (datoteka == NULL)
+            {
+                printf("Greska: ne mogu otvoriti privremenu datoteku %s za pisanje (provjeri folder i dozvole).\n", privremena);
+                return 0;
+            }
+
+            if(fprintf(datoteka, "%s\n", ZAGLAVLJE) < 0)
+            {
+                uspjelo = 0;
+            }
+            for (size_t i=0; i<lista->broj; i++)
+            {
+                Kampanja *k = &lista->niz[i];
+                if (fprintf(datoteka, "%d\t%d\t%s\t%s\t%d\t%d\t%d\t%d\t%d\t%d\t%ld\t%d\n",
+                    k->id, k->ugovorId, k->naziv, k->cilj,
+                    k->pocetak.dan, k->pocetak.mjesec, k->pocetak.godina,
+                    k->kraj.dan, k->kraj.mjesec, k->kraj.godina,
+                    k->budzet, (int)k->stanje) < 0)
+                {
+                    uspjelo = 0;
+                }
+            }
+
+            if (fclose(datoteka) !=0)
+            {
+                uspjelo = 0; 
+            }
+            if (uspjelo && rename(privremena, putanja) !=0)
+            {
+                uspjelo = 0;
+            }
+
+            if (!uspjelo)
+            {
+                remove(privremena);
+                printf("Greska: Kampanje nisu spremljene.\n");
+                return 0;
+            }
+            return 1;
+        }
+
+
+
 
 
     
