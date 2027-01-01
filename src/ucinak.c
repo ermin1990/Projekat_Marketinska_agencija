@@ -734,18 +734,7 @@ static void izmjenaUcinaka(Podaci *podaci){
         return;
     }
 
-    for(i =indeks;i<(int)podaci->ucinci.broj-1;i++){
-        podaci->ucinci.niz[i]=podaci->ucinci.niz[i+1];
-    }
-    podaci->ucinci.broj--;
-    provjera=provjeriTrosak(podaci,novi.oglasId,novi.datum,novi.klikovi);
-
-    for(i=(int)podaci->ucinci.broj;i>indeks;i--){
-        podaci->ucinci.niz[i]=podaci->ucinci.niz[i-1];
-    }
-
-    podaci->ucinci.niz[indeks]=stari;
-    podaci->ucinci.broj++;
+    provjera = provjeriTrosak(podaci, novi.oglasId, novi.datum, novi.klikovi);
 
     printf("\nStara vrijednost:klikovi=%d,trosak=",stari.klikovi);
     ispisiNovac((long)stari.klikovi*oglas->cijenaKlika);
