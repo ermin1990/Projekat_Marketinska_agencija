@@ -236,7 +236,7 @@ static const char *pretvoriRed(char *red, Kampanja *k)
         return "neispravan id ugovora";
     }
     k->ugovorId = (int)b;
-    if (!kopirajTekst(polja[2], k->naziv))if
+    if (!kopirajTekst(polja[2], k->naziv))
     {
         return "naziv je prazan ili predug";
     }
@@ -784,7 +784,7 @@ static void izmijeniKampanju(Podaci *podaci)
     if (!potvrdi("Sacuvati izmjenu (d/n)"))
     {
         printf("Izmjena otkazana.\n");
-L        return;
+        return;
     }
     *k = nova;
     podaci->imaIzmjena = 1;

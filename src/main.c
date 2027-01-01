@@ -4,12 +4,14 @@
 
 #include "izvjestaj.h"
 #include "izvoz.h"
+#include "datoteke.h"
 #include "kampanja.h"
 #include "kanal.h"
 #include "klijent.h"
 #include "oglas.h"
 #include "provjera.h"
 #include "ucinak.h"
+#include "unos.h"
 #include "zajednicko.h"
 
 #define DUZINA_REDA 100
@@ -64,6 +66,10 @@ int main(void)
     Podaci podaci = {0};
     int izbor;
 
+    if (!ucitajSve(&podaci)) {
+        printf("Nastavljam s dijelom podataka koji je uspjesno ucitan.\n");
+    }
+
     do {
         prikaziGlavniMeni();
         izbor = procitajIzbor();
@@ -94,6 +100,21 @@ int main(void)
             provjeriDatoteke(&podaci);
             break;
         case 0:
+            if (podaci.imaIzmjena) {
+                if (potvrdi("Ima nespremljenih izmjena. Spremiti prije izlaza")) {
+                    if (!sacuvajSve(&podaci)) {
+                        printf("Spremanje nije uspjelo.\n");
+                    }
+                }
+                /* Odustajanje: ako korisnik ne zeli ni spremiti ni izgubiti
+                 * izmjene, ostaje u programu. */
+                if (podaci.imaIzmjena &&
+                    !potvrdi("Izaci bez spremanja izmjena")) {
+                    izbor = -1;
+                    break;
+                }
+            }
+            oslobodiSve(&podaci);
             printf("\nDoviđenja!\n");
             break;
         default:

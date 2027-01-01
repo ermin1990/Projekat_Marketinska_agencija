@@ -9,11 +9,13 @@
 #define DATOTEKA_UCINCI "podaci/ucinak.txt"
 #define PRIVREMENA_DATOTEKA "podaci/ucinak_tmp.txt"
 
-/*void meniUcinak(Podaci *podaci)
+/* PRIVREMENO: pravi podmeni piše Muamer; ovo samo prikazuje poruku
+ * dok njegov meni ne dođe, pa se funkcije ispod spoje na izbor. */
+void meniUcinak(Podaci *podaci)
 {
     (void)podaci;
     printf("\nDnevni učinak oglasa: ovaj dio je još u izradi.\n");
-*/
+}
 
 /*Vraća dužinu teksta(broji do '\0')*/
 static int duzinaTeksta(const char *tekst){

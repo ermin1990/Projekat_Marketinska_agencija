@@ -36,7 +36,7 @@ static const char *naslov[]={
     "cijenaKlika\tdatumDan\tdatumkMjesec\tdatumGodina\tdostupan",
 
     //oglasi
-    "id\tkampanjaId\tsifraKanala\tnaslov\tpocetakDan\tpocetakMjesec\tpocetakGodina\tkrajDan\tkrajMjesec\tkrajGodina"
+    "id\tkampanjaId\tsifraKanala\tnaslov\tpocetakDan\tpocetakMjesec\tpocetakGodina\tkrajDan\tkrajMjesec\tkrajGodina\t"
     "cijenaKlika\tlimit\tstanje",
 
     //dnevni ucinak
