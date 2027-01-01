@@ -285,7 +285,7 @@ static void matricaPotrosnje(Podaci *podaci) {
         return;
     }
 
-    matricaTrosak = (long **)malloc(brojKanala * sizeof(long *));
+        matricaTrosak = (long **)malloc(brojKanala * sizeof(long *));
     matricaKupovine = (long **)malloc(brojKanala * sizeof(long *));
     imaZapisa = (int **)malloc(brojKanala * sizeof(int *));
     if (matricaTrosak == NULL || matricaKupovine == NULL || imaZapisa == NULL) {
@@ -295,11 +295,27 @@ static void matricaPotrosnje(Podaci *podaci) {
     }
 
     for (k = 0; k < brojKanala; k++) {
+        matricaTrosak[k] = NULL;
+        matricaKupovine[k] = NULL;
+        imaZapisa[k] = NULL;
+    }
+
+    for (k = 0; k < brojKanala; k++) {
         matricaTrosak[k] = (long *)calloc(brojDana, sizeof(long));
         matricaKupovine[k] = (long *)calloc(brojDana, sizeof(long));
         imaZapisa[k] = (int *)calloc(brojDana, sizeof(int));
         if (matricaTrosak[k] == NULL || matricaKupovine[k] == NULL || imaZapisa[k] == NULL) {
+            int x;
             printf("Greska memorije.\n");
+            for (x = 0; x <= k; x++) {
+                free(matricaTrosak[x]);
+                free(matricaKupovine[x]);
+                free(imaZapisa[x]);
+            }
+            free(matricaTrosak);
+            free(matricaKupovine);
+            free(imaZapisa);
+            free(sifre);
             return;
         }
     }
