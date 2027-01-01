@@ -220,6 +220,8 @@ static int procitajDatum(const char *dan, const char *mjesec, const char *godina
 
 //Kopira tekst u niz znakova. Vraca 0 ako je tekst prazan ili predug//
 
+static int kopirajTekst(const char *izvor, char *odrediste)
+
 if (strlen(izvor) == 0 || strlen(izvor) >= DUZINA_TEKSTA)
 {
     return 0;
@@ -257,7 +259,7 @@ static const char *pretvoriRed (char *red, Kampanja *k)
 
     if (!kopirajTekst (polja[2], k->naziv))
     {
-        return "Naziv je prazan ili predug"
+        return "Naziv je prazan ili predug";
     }
 
     if (!kopirajTekst(polja[3], k->cilj))
@@ -487,21 +489,21 @@ static int ucitajRedove (FILE *datoteka, ListaKampanja *lista)
 
 //Vraca 1 ako svi oglasi kampanje (osim otkazanih) ostaju unutar novog perioda//
 
-static int oglasiSuUnutarPerioda (Podaci *podaci, int kampanjaId, Datum pocetka, Datum kraja)
+static int oglasiSuUnutarPerioda(Podaci *podaci, int kampanjaId, Datum pocetak, Datum kraj)
 {
-    for (size_t i=0; i<podaci->oglasi.broj; i++)
+    for (size_t i = 0; i < podaci->oglasi.broj; i++)
     {
-        Oglas *o = &podaci -> oglasi.niz[i];
-        if (o -> kampanjaId == kampanjaId && o -> stanje != OGLAS_OTKAZAN)
+        Oglas *o = &podaci->oglasi.niz[i];
+        if (o->kampanjaId == kampanjaId && o->stanje != OGLAS_OTKAZAN)
+        {
+            if (uporediDatume(o->pocetak, pocetak) < 0 || uporediDatume(o->kraj, kraj) > 0)
+            {
+                printf("Oglas %d bi izasao iz perioda kampanje.\n", o->id);
+                return 0;
+            }
+        }
     }
-if (uporediDatume(o -> pocetak, pocetak) < 0 || uporediDatume (o->kraj, kraj) > 0)
-{
-    printf("Oglas %d bi izasao iz perioda kampanje.\n", o->id);
-    return 0;
-}
-}
-}
-return 1;
+    return 1;
 }
 
 /*----------ISPIS----------*/
