@@ -653,7 +653,6 @@ static void pretragaUcinka(Podaci *podaci) {
 
 static void izmjenaUcinaka(Podaci *podaci){
     int id,indeks;
-    int i;
     Ucinak stari;
     Ucinak novi;
     Oglas *oglas;
