@@ -390,7 +390,7 @@ void prikaziIzvjestaj(Podaci *podaci) {
         if (!unesiBroj("Izbor: ", 0, 4, &izbor)) {
             printf("Neispravan unos.\n");
             izbor = -1;
-            continue;
+           continue;
         }
 
         switch (izbor) {
