@@ -39,7 +39,7 @@ static int procitajIzbor(void)
     long broj;
 
     if (fgets(red, sizeof(red), stdin) == NULL) {
-        return 0;
+        return -2; /* kraj ulaza */
     }
 
     if (strchr(red, '\n') == NULL) {
@@ -73,6 +73,16 @@ int main(void)
     do {
         prikaziGlavniMeni();
         izbor = procitajIzbor();
+
+        /* Kraj ulaza: pokušavamo spasiti izmjene, a zatim izlazimo. */
+        if (izbor == -2) {
+            if (podaci.imaIzmjena && !sacuvajSve(&podaci)) {
+                printf("Greska: nije sve spaseno prije izlaza.\n");
+            }
+            oslobodiSve(&podaci);
+            printf("\nDoviđenja!\n");
+            return 0;
+        }
 
         switch (izbor) {
         case 1:
