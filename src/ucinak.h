@@ -3,7 +3,10 @@
 
 #include "zajednicko.h"
 
-void meniUcinak(Podaci *podaci);
+/* Dnevni učinak oglasa
+ * Zadužena osoba: Muamer Kuralić */
+
+
 
 typedef struct {
     int oglasPostoji;
@@ -11,6 +14,9 @@ typedef struct {
     long noviUkupniTrosak;
     long limit;
 } ProvjeraTroska;
+
+void meniUcinak(Podaci *podaci);
+void zbirniIzvjestaj(Podaci *podaci);
 
 int ucitajUcinke(ListaUcinaka *lista, const char *putanja);
 int sacuvajUcinke(ListaUcinaka *lista, const char *putanja);

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<title>Projekat C – dokle smo stigli</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Stanje grupnog projekta Marketinška agencija: šta radi, šta je ostalo i ko na čemu radi.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0e12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#0d0e12;--panel:#15171d;--line:#262a33;--fg:#eeebe4;--muted:#a0a4b0;
+  --cyan:#3ee0cf;--magenta:#ff6b9f;--amber:#ffc24b;
+  --f-display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+  --f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--f-body);-webkit-font-smoothing:antialiased}
+main{max-width:1080px;margin-inline:auto;padding:clamp(32px,6vw,72px) clamp(16px,4vw,48px) 96px}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+h1,h2,h3,p{margin:0}
+h1{font:800 clamp(34px,6vw,64px)/1 var(--f-display);letter-spacing:-.03em;text-wrap:balance;max-width:16ch}
+h2{font:800 clamp(26px,3.6vw,36px)/1.1 var(--f-display);letter-spacing:-.02em}
+h3{font:600 20px/1.25 var(--f-display)}
+.sivo{color:var(--muted)}
+.uvod{margin-top:18px;max-width:62ch;color:var(--muted)}
+section{margin-top:clamp(48px,7vw,80px)}
+section>p{margin-top:8px;max-width:65ch;color:var(--muted)}
+.dobro{color:var(--cyan)}.pazi{color:var(--amber)}.lose{color:var(--magenta)}
+
+.traka{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.traka i{display:block;height:100%;background:var(--cyan)}
+.ukupno{margin-top:36px}
+.ukupno .traka{height:14px;border-radius:7px;margin-block:12px 18px}
+.ukupno strong{font:600 20px var(--f-display)}
+.cinjenice{display:flex;flex-wrap:wrap;gap:6px 28px;margin:0;padding:0;list-style:none}
+
+.demo{margin-top:24px;display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.demo .lijevo{border-right:1px solid var(--line);padding:12px;min-width:0}
+.demo label{display:block;font-size:14px;color:var(--muted);padding:0 8px 6px}
+select{width:100%;font:inherit;padding:9px 10px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
+.opcija{display:flex;justify-content:space-between;gap:10px;width:100%;font:inherit;font-size:15px;text-align:left;color:var(--fg);background:none;border:0;border-radius:8px;padding:8px;cursor:pointer}
+.opcija:hover{background:var(--panel)}
+.opcija[aria-pressed=true]{background:var(--line)}
+.opcija span:last-child{font-size:13px;white-space:nowrap}
+pre{margin:0;font:14px/1.6 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.demo pre{padding:20px;background:#08090b;min-height:240px;max-height:480px;overflow:auto}
+.demo pre b{color:var(--cyan);font-weight:600}
+
+.clan{border-top:1px solid var(--line);padding-block:26px;display:grid;grid-template-columns:minmax(200px,280px) minmax(0,1fr);gap:16px 36px}
+.clan:first-child{margin-top:24px}
+.clan .traka{margin-block:14px 6px}
+.clan .mali{font-size:14px}
+.clan ul{margin:0;padding:0;list-style:none}
+.stanje li{padding-block:3px}
+code{font:13px var(--f-mono);overflow-wrap:anywhere}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:600}
+.zadatak{margin-top:14px}
+.zadatak ul{margin:0;padding:0;list-style:none}
+.zadatak li{display:flex;gap:10px;padding-block:2px}
+.zadatak li::before{content:"○";color:var(--muted)}
+.zadatak li.ok::before{content:"✓";color:var(--cyan)}
+.zadatak li.ok{color:var(--muted)}
+#poruka{margin-top:36px;padding:16px 18px;border:1px solid var(--amber);border-radius:10px;max-width:65ch}
+[hidden]{display:none!important}
+@media (max-width:720px){
+  .demo,.clan{grid-template-columns:minmax(0,1fr)}
+  .demo .lijevo{border-right:0;border-bottom:1px solid var(--line)}
+  .demo pre{min-height:120px}
+}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="naslov">Učitavam stanje projekta…</h1>
+  <p class="uvod" id="uvod">Marketinška agencija i budžet kampanje, grupni projekat u jeziku C, Grupa 3.</p>
+  <p id="poruka" role="status" hidden></p>
+
+  <div id="sadrzaj" hidden>
+    <div class="ukupno">
+      <strong id="ukupnoTekst"></strong>
+      <div class="traka"><i id="ukupnoTraka"></i></div>
+      <ul class="cinjenice" id="cinjenice"></ul>
+    </div>
+
+    <section>
+      <h2>Demo programa</h2>
+      <p>Program je sam pokrenut i u glavnom meniju je izabrana svaka opcija. Ispod je stvarni ispis.</p>
+      <div class="demo">
+        <div class="lijevo">
+          <label for="verzija">Verzija</label>
+          <select id="verzija"></select>
+          <div id="opcije"></div>
+        </div>
+        <pre id="ispis" aria-live="polite" tabindex="0"></pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>Ko je dokle stigao</h2>
+      <p>Kod se čita s grane svake osobe, a preostali posao iz zadataka na GitHubu. Stavka je gotova tek kad je tamo označena.</p>
+      <div id="clanovi"></div>
+    </section>
+
+    <section>
+      <h2>Zajednički posao</h2>
+      <div id="zajednicko"></div>
+    </section>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// Sav tekst s GitHuba ide kroz textContent, nikad kao HTML.
+function el(oznaka, klasa, ...djeca) {
+  const e = document.createElement(oznaka);
+  if (klasa) e.className = klasa;
+  e.append(...djeca.filter(d => d !== null && d !== undefined));
+  return e;
+}
+function veza(adresa, tekst) {
+  if (!/^https:\/\/github\.com\//.test(adresa)) return tekst;
+  const a = el("a", "", tekst);
+  a.href = adresa;
+  return a;
+}
+// 1 stavka, 2 stavke, 5 stavki
+function mnozina(n, jedan, dva, pet) {
+  const d = n % 10, s = n % 100;
+  if (d === 1 && s !== 11) return `${n} ${jedan}`;
+  if (d >= 2 && d <= 4 && (s < 12 || s > 14)) return `${n} ${dva}`;
+  return `${n} ${pet}`;
+}
+function prije(iso) {
+  const min = Math.max(0, Math.round((Date.now() - new Date(iso)) / 60000));
+  if (min < 60) return `prije ${min} min`;
+  if (min < 1440) return `prije ${Math.round(min / 60)} h`;
+  return "prije " + mnozina(Math.round(min / 1440), "dan", "dana", "dana");
+}
+function zbir(zadaci) {
+  const s = zadaci.flatMap(z => z.stavke);
+  const gotovo = s.filter(x => x.gotovo).length;
+  return { gotovo, sve: s.length, posto: s.length ? Math.round(gotovo / s.length * 100) : 0 };
+}
+function traka(posto) {
+  const i = el("i");
+  i.style.width = posto + "%";
+  return el("div", "traka", i);
+}
+function kompajliranje(k) {
+  if (!k.radi) return ["lose", "ne kompajlira se"];
+  if (k.upozorenja) return ["pazi", "kompajlira se, " + mnozina(k.upozorenja, "upozorenje", "upozorenja", "upozorenja")];
+  return ["dobro", "kompajlira se bez upozorenja"];
+}
+const BOJA = { "radi": "dobro", "još u izradi": "sivo", "pao": "lose", "zaglavio se": "lose",
+  "sve funkcije napisane": "dobro", "u izradi": "pazi", "početni kostur": "sivo", "nema datoteke": "lose" };
+
+function prikaziZadatak(z) {
+  const blok = el("div", "zadatak", el("div", "", veza(z.link, z.naslov)));
+  if (!z.zatvoren && z.ceka.length)
+    blok.append(el("div", "sivo mali", "Prvo treba završiti: " + z.ceka.map(b => "#" + b).join(", ")));
+  blok.append(el("ul", "", ...z.stavke.map(s => el("li", s.gotovo ? "ok" : "", el("span", "", s.tekst)))));
+  return blok;
+}
+function prikaziModul(m) {
+  const li = el("li", "", el("code", "", m.naziv), " ", el("span", BOJA[m.stanje], m.stanje));
+  if (m.nedostaju.length) li.append(el("div", "sivo mali", "Nedostaje: ", el("code", "", m.nedostaju.join(", "))));
+  return li;
+}
+function prikaziClana(c, zadaci) {
+  const moji = zadaci.filter(z => z.osoba === c.ime), p = zbir(moji), r = c.rad;
+  const lijevo = el("div", "", el("h3", "", c.ime), el("div", "sivo", c.modul), traka(p.posto),
+    el("div", "sivo mali", `${p.gotovo} od ${p.sve} stavki označeno kao gotovo`));
+  const desno = el("div");
+  if (!r) {
+    desno.append(el("p", "lose", "Grana nije pronađena na GitHubu."));
+  } else {
+    const [boja, tekst] = kompajliranje(r.kompajliranje);
+    desno.append(el("ul", "stanje",
+      el("li", "", "Grana ", el("span", boja, tekst)),
+      r.ispred
+        ? el("li", "", mnozina(r.ispred, "commit čeka", "commita čekaju", "commita čeka") + " spajanje u main")
+        : el("li", "sivo", "Nema novog koda u odnosu na main"),
+      r.iza ? el("li", "pazi", "Treba preuzeti novosti iz main (" + r.iza + ")") : null,
+      r.ispred ? el("li", "sivo mali", `Zadnje: „${r.commit.poruka}“, ${prije(r.commit.vrijeme)}`) : null,
+      ...r.moduli.map(prikaziModul)));
+    if (r.kompajliranje.poruke)
+      desno.append(el("details", "", el("summary", "", "Poruke kompajlera"), el("pre", "", r.kompajliranje.poruke)));
+  }
+  if (moji.length)
+    desno.append(el("details", "", el("summary", "", "Zadaci i stavke"), ...moji.map(prikaziZadatak)));
+  return el("article", "clan", lijevo, desno);
+}
+
+function pripremiDemo(s) {
+  const verzije = [{ ime: "main (zajednička)", rad: s.main },
+    ...s.clanovi.filter(c => c.rad).map(c => ({ ime: c.ime, rad: c.rad }))];
+  $("verzija").append(...verzije.map((v, i) => new Option(v.ime, i)));
+  let izabrano = 0;
+  function crtaj() {
+    const demo = verzije[$("verzija").value].rad.demo;
+    if (!demo.length) {
+      $("opcije").replaceChildren();
+      $("ispis").textContent = "Ova verzija se ne kompajlira, pa demo nije moguć.";
+      return;
+    }
+    $("opcije").replaceChildren(...demo.map((d, i) => {
+      const b = el("button", "opcija", el("span", "", `${d.izbor}. ${d.naziv}`), el("span", BOJA[d.stanje], d.stanje));
+      b.type = "button";
+      b.setAttribute("aria-pressed", i === izabrano);
+      b.onclick = () => { izabrano = i; crtaj(); $("opcije").children[i].focus(); };
+      return b;
+    }));
+    const d = demo[izabrano];
+    $("ispis").replaceChildren("Izbor > ", el("b", "", d.izbor), "\n\n" + (d.ispis || "(program nije ništa ispisao)"));
+  }
+  $("verzija").onchange = crtaj;
+  crtaj();
+}
+
+function prikazi(s) {
+  const p = zbir(s.zadaci), k = s.main.kompajliranje;
+  const opcije = s.main.demo.filter(d => d.izbor !== "9");
+  const rade = opcije.filter(d => d.stanje === "radi").length;
+
+  $("naslov").textContent = !k.radi ? "Program se trenutno ne kompajlira"
+    : rade === opcije.length ? "Sve opcije programa rade"
+    : `Radi ${rade} od ${opcije.length} opcija programa`;
+  $("uvod").append(` Provjereno ${prije(s.vrijeme)}. `, veza(s.repo, "Kod na GitHubu"));
+
+  $("ukupnoTekst").textContent = `${p.gotovo} od ${p.sve} stavki je gotovo (${p.posto} %)`;
+  $("ukupnoTraka").style.width = p.posto + "%";
+  const [boja, tekst] = kompajliranje(k);
+  const cekaju = s.clanovi.filter(c => c.rad && c.rad.ispred).length;
+  $("cinjenice").append(
+    el("li", boja, "main " + tekst),
+    el("li", "sivo", cekaju ? mnozina(cekaju, "grana ima", "grane imaju", "grana ima") + " kod koji još nije u main" : "Sve grane su spojene u main"));
+
+  if (Date.now() - new Date(s.vrijeme) > 24 * 3600e3) {
+    $("poruka").textContent = "Podaci su stariji od jednog dana. Automatska provjera na GitHubu možda ne radi.";
+    $("poruka").hidden = false;
+  }
+  pripremiDemo(s);
+  $("clanovi").append(...s.clanovi.map(c => prikaziClana(c, s.zadaci)));
+  const imena = s.clanovi.map(c => c.ime);
+  $("zajednicko").append(...s.zadaci.filter(z => !imena.includes(z.osoba)).map(prikaziZadatak));
+  $("sadrzaj").hidden = false;
+}
+
+fetch("stanje.json", { cache: "no-cache" })
+  .then(o => { if (!o.ok) throw new Error(o.status); return o.json(); })
+  .then(prikazi)
+  .catch(g => {
+    console.error(g);
+    $("naslov").textContent = "Podaci još nisu dostupni";
+    $("poruka").textContent = "Stanje projekta nije moguće učitati. Ako je stranica tek postavljena, prva provjera na GitHubu još nije završena.";
+    $("poruka").hidden = false;
+  });
+</script>
+</body>
+</html>

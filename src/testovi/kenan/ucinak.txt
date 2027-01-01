@@ -1,0 +1,2 @@
+id	oglasId	datumDan	datumMjesec	datumGodina	prikazi	klikovi	kupovine	prihod	napomena
+1	41	12	5	2027	2000	100	5	15000	-

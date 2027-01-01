@@ -1,0 +1,66 @@
+name: Pregled projekta
+
+on:
+  push:
+    branches: [main]
+  issues:
+    types: [opened, edited, closed, reopened, deleted]
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pregled
+
+jobs:
+  # Pokreće kod s grana, zato ovaj posao smije samo čitati.
+  provjera:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 pregled/provjeri.py stanje.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stanje
+          path: stanje.json
+          retention-days: 3
+
+  # Objavljuje stranicu i svježe podatke na GitHub Pages.
+  objava:
+    needs: provjera
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: stanje
+          path: stranica
+      - run: cp pregled/index.html stranica/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: stranica
+      - id: pages
+        uses: actions/deploy-pages@v4
