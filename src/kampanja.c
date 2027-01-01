@@ -8,11 +8,11 @@
 #include <string.h>
 #include <stdint.h>
 
-#define POCETNI KAPACITET 8
-#define DUZINA REDA 1024
-#define BROJ POLJA 12
-#define NAJVECI ID 1000000
-#define NAJVECI IZNOS 99999999999L
+#define POCETNI_KAPACITET 8
+#define DUZINA_REDA 1024
+#define BROJ_POLJA 12
+#define NAJVECI_ID 1000000
+#define NAJVECI_IZNOS 99999999999L
 
 static const char ZAGLAVLJE[] = 
 "id\tugovorID\tnaziv\tcilj\tpocetakDan\tpocetakMjesec\tpocetakGodina\t"
@@ -34,39 +34,42 @@ static int sljedeciId (ListaKampanja *lista) {
     return najveci+1;
 }
 
-static int dodajUniz (ListaKampanja *lista, Kampanja zapis)
+static int dodajUNiz(ListaKampanja *lista, Kampanja zapis)
 {
-    size_t noviKapacitet; 
-    Kampanja *novi; 
+    size_t noviKapacitet;
+    Kampanja *novi;
 
-    if (lista -> niz == NULL)
+    if (lista->niz == NULL)
     {
-        return 0;
-    }
-    lista -> broj = 0; 
-    lista -> kapacitet = POCETNI KAPACITET;
-}
-
-if (lista -> broj == lista -> kapacitet)
-{
-    if (lista -> kapacitet > SIZE_MAX / 2 / sizeof (Kampanja))
-    {
-        return 0;
+        lista->niz = malloc(POCETNI_KAPACITET * sizeof(Kampanja));
+        if (lista->niz == NULL)
+        {
+            return 0;
+        }
+        lista->broj = 0;
+        lista->kapacitet = POCETNI_KAPACITET;
     }
 
-    noviKapacitet = lista -> kapacitet * 2;
-    novi = realloc (lista -> niz, noviKapacitet * sizeof(Kampanja));
-    
-    if (novi == NULL)
+    if (lista->broj == lista->kapacitet)
     {
-        return 0;
+        // provjera velicine prije mnozenja
+        if (lista->kapacitet > SIZE_MAX / 2 / sizeof(Kampanja))
+        {
+            return 0;
+        }
+        noviKapacitet = lista->kapacitet * 2;
+        // rezultat realloc-a ide u privremeni pokazivac, da stari podaci ne propadnu
+        novi = realloc(lista->niz, noviKapacitet * sizeof(Kampanja));
+        if (novi == NULL)
+        {
+            return 0;
+        }
+        lista->niz = novi;
+        lista->kapacitet = noviKapacitet;
     }
-     lista -> niz = novi;
-     lista -> kapacitet = noviKapacitet;
-}
 
-    lista -> niz [lista -> broj] = zapis;
-    lista -> broj ++;
+    lista->niz[lista->broj] = zapis;
+    lista->broj++;
     return 1;
 }
 
@@ -85,7 +88,7 @@ Kampanja *nadjiKampanju (ListaKampanja *lista, int id)
 
 //Zbir budzeta svih kampanja jednog ugovora//
 
-long zbirBudzeta (ListaKampanja /lista, int ugovorId)
+long zbirBudzeta (ListaKampanja *lista, int ugovorId)
 {
     long zbir = 0;
 
@@ -144,12 +147,11 @@ static void ukloniNoviRed (char *tekst)
 
 //Vraca 1 ako red nije stao u niz//
 
-static int razdvojiRed (char *red, size_t velicina)
+static int redJePredug(const char *red, size_t velicina)
 {
     size_t duzina = strlen(red);
 
-    return duzina == velicina-1 && red [duzina-1] != '\n';
-
+    return duzina == velicina - 1 && red[duzina - 1] != '\n';
 }
 
 //Razdvaja red u polja po tabulatoru. Vraca koliko ima polja//
@@ -502,13 +504,333 @@ if (uporediDatume(o -> pocetak, pocetak) < 0 || uporediDatume (o->kraj, kraj) > 
 return 1;
 }
 
+/*----------ISPIS----------*/
 
+static const char *nazivStanja(StanjeKampanje stanje)
+{
+    switch (stanje)
+    {
+        case Kampanja_Nacrt:
+            return "Nacrt";
+        case Kampanja_Aktivna:
+            return "Aktivna";
+            default:
+            return "Zavrsena";      
+        
+    }
+}
 
+//Ispisuje kampanju u jednom redu. Vraca 1 ako je ispis uspio//
 
+static void ispisiRedKampanje (Podaci *podaci, Kampanja *k)
+{
+    long rasporedjeno = zbirLimita (&podaci -> oglasi, k -> id);
 
+    printf ("%d | ugovor %d | %s |  ", k -> id, k -> ugovorId, k -> naziv);
+    ispisiDatum (k -> pocetak);
+    printf (" - ");
+    ispisiDatum (k -> kraj);
+    printf(" | %s | budzet ", nazivStanja(k -> stanje));
+    ispisiIznos (k -> budzet);
+    printf (", rasporedjeno ");
+    ispisiIznos (rasporedjeno);
+    printf (", slobodno ");
+    ispisiIznos (k -> budzet - rasporedjeno);
+    printf ("\n");
+}
 
+//Ipisuje sve podatke o kampanji//
 
+static void ispisKampanje (Podaci *podaci, Kampanja *k)
+{
+    long rasporedjeno = zbirLimita (&podaci -> oglasi, k -> id);
+
+    printf ("Id: %d\n", k -> id);
+    printf ("Ugovor (id): %d\n", k -> ugovorId);
+    printf ("Naziv: %s\n", k -> naziv);
+    printf ("Cilj: %s\n", k -> cilj);
+    printf ("Period: ");
+    ispisiDatum (k -> pocetak);
+    printf (" - ");
+    ispisiDatum (k -> kraj);
+    printf ("\nBudzet: ");
+    ispisiIznos (k -> budzet);
+    printf ("\nRAsporedjeno na oglase: ");
+    ispisiIznos (rasporedjeno);
+    printf ("\nNerasporedjeno: ");
+    ispisiIznos (k -> budzet - rasporedjeno);
+    printf ("\nStanje: %s\n", nazivStanja(k -> stanje));    
     
+}
+
+
+/*----------PRAVILA----------*/
+
+
+//Provjerava period kampanje: kraj nije prije pocetka, peroid je unutar ugovora
+//i svi oglasi koampanje ostaju unutar perioda. Vraca 1 ako je sve u redu//
+
+static int provjeriPeriod (Podaci *podaci, Kampanja *k);
+{
+    Klijent *ugovor = nadjiUgovor (&podaci -> klijenti, k -> ugovorId);
+
+    if (ugovor == NULL)
+    {
+        printf ("Ugovor ne postoji.\n");
+        return 0;
+    }
+
+    if (uporediDatume (k -> pocetak, k -> kraj) > 0)
+    {
+        printf ("Kraj kampanje je prije pocetka.\n");
+        return 0;
+    }
+
+    if (uporediDatume (k -> pocetak, ugovor -> pocetak) < 0 || uporediDatume (k -> kraj, ugovor -> kraj) > 0)
+    {
+        printf ("Period kampanje nije unutar perioda ugovora.\n");
+        ispisiDatum (ugovor -> pocetak);
+        printf (" - ");
+        ispisiDatum (ugovor -> kraj);
+        printf ("\n");
+        return 0;
+    }
+    return oglasiSuUnutarPerioda (podaci, k -> id, k -> pocetak, k -> kraj);
+}
+
+//Provjerava budzet kampanje: veci je od nule, zbir budzeta ugovora ne prelazi ugovoreni budzet. Vraca 1 ako je sve u redu//
+
+static int provjeriBudzet (Podaci *podaci, Kampanja *k)
+{
+    Klijent *ugovor = nadjiUgovor (&podaci -> klijenti, k -> ugovorId);
+    Kampanja *stara = nadjiKampanju (&podaci -> kampanje, k -> id);
+
+    long ostali;
+    long rasporedjeno; 
+
+    if (k->budzet <= 0)
+    {
+        printf ("Budzet kampanje mora biti veci od nule.\n");
+        return 0;
+    }
+    if (ugovor == NULL)
+    {
+        printf ("Ugovor ne postoji.\n");
+        return 0;
+    }
+    ostali = zbirBudzeta (&podaci -> kampanje, k -> ugovorId);
+
+    if (stara != NULL)
+    {
+        ostali -= stara -> budzet;
+    }
+
+    if (ostali + k -> budzet > ugovor -> vrijednost)
+    {
+        printf ("Nedostaje ");
+        ispisiIznos (ostali + k -> budzet - ugovor -> vrijednost);
+        printf (" slobodnog novca na ugovoru.\n"); 
+        return 0;
+    }
+
+    rasporedjeno = zbirLimita (&podaci -> oglasi, k -> id);
+     
+    if (k -> budzet < rasporedjeno)
+    {
+        printf ("Budzet kampanje je manji od vec rasporedjenog iznosa (");
+        ispisiIznos (rasporedjeno);
+        printf (").\n");
+        return 0;
+    }
+
+    return 1;
+}
+
+//Vraca 1 ako je kampanji ostalo manje od 10% nerasporedjenog budzeta//
+
+static int  imaMaloBudzeta (Podaci *podaci, Kampanja *k)
+{
+    long slobodno = k -> budzet - zbirLimita (&podaci -> oglasi, k -> id);
+
+    return k -> stanje == Kampanja_Aktivna && k -> budzet > 0 && slobodno * 10 < k -> budzet;
+}
+
+
+//Ispisuje upozorenje ako je ostalo malo nerasporedjenog budzeta//
+
+static void upozoriAkoMaloBudzeta (Podaci *podaci, Kampanja *k)
+{
+    if (imaMaloBudzeta(podaci, k))
+    {
+        printf("Upozorenje: kampanji \"%s\" je ostalo manje od 10%% nerasporedjenog budzeta.\n", k -> naziv);
+    }
+}
+
+//Trazi od korisnika ID kampanje. Vraca pokazivac na kampanju ili NULL//
+
+static Kampanja *odaberiKampanju (Podaci *podaci, const char *poruka)
+{
+    int id;
+    Kampanja *k;
+
+    if(!unesiBroj (poruka, 1, NAJVECI_ID, &id))
+    {
+        return NULL;
+    }
+
+    k=nadjiKampanju(&podaci -> kampanje, id);
+    if (k=NULL)
+    {
+        printf ("Kampanja s tim id-om ne postoji.\n");
+    }
+    return k;
+}
+
+//Unos nove kampanje. Nastaje kao nacrt i odmah rezervise sredstva ugovora//
+
+static void dodajKampanju (Podaci *podaci)
+{
+    int ugovorId; 
+    Klijent *ugovor; 
+    Kampanja nova = 0;
+
+    printf("\n---- DODAVANJE KAMPANJE-----\n");
+    if(!unesiBroj ("Id ugovora", 1, NAJVECI_ID, &ugovorId))
+    {
+        return; 
+    }
+
+    ugovor = nadjiUgovor (&podaci -> klijenti, ugovorId)
+    {
+        if (ugovor == NULL)
+    }
+
+    printf("Ugovor s tim id-om ne postoji.\n");
+    return; 
+}
+
+if (ugovor -> stanje == UGOVOR_ZATVOREN)
+{
+    printf ("Ugovor je zatvoren, nova kampanja nije dozvoljena.\n");
+    return; 
+}
+
+nova.ugovorId = ugovorId; 
+
+if (!unesiTekst ("Naziv kampanje", nova.naziv, Duzina_Teksta) ||
+    !unesiTekst ("Cilj kampanje", nova.cilj, Duzina_Teksta) ||
+    !unesiTekst ("Pocetak kampanje", &nova.pocetak) ||
+    !unesiTekst ("Kraj kampanje", &nova.kraj))
+    {
+        return; 
+    }
+
+    if(!provjeriPeriod (podaci, &nova))
+    {
+        return;
+    }
+
+    if (!unesiIznos ("Budzet kampanje (KM)", &nova.budzet) || !provjeriBudzet (podaci, &nova))
+    {
+        return;
+    }
+
+    nova.id = sljedeciId (&podaci -> kampanje); 
+    nova.stanje = Kampanja_Nacrt; 
+    ispisiKampanju (podaci, &nova); 
+
+    if (!potvrdi ("Sacuvati nacrt kampanje (d/n)"))
+    {
+        printf ("Unos otkazan.\n");
+        return;
+    }
+
+    if (!dodajUNiz (&podaci -> kampanje, nova))
+    {
+        printf ("Nema vise memorije, kampanja nije dodana.\n");
+        return;
+    }
+
+    podaci -> imaIzmjena = 1;
+    printf ("Dodana kampanja broj %d. Sredstva su rezervisana.\n", nova.id);
+}
+
+//Prikazuje sve kampanje//
+
+static void prikaziKampanje (Podaci *podaci)
+{
+    printf ("\n----SVE KAMPANJE----\n"); 
+
+    if (podaci -> kampanje.broj == 0)
+    {
+        printf("Nema unesenih kampanja.\n");
+        return; 
+    }
+
+    for (size_t i=0; i<podaci -> kampanje.broj, i++)
+    {
+        ispisiRedKampanje (podaci, &podaci -> kampanje.niz[i]);
+    }
+
+}
+
+//Pretraga po ID-u. Prikazuje sve podatke o jednoj kompaniji//
+
+static void pretraziKampanju (Podaci *podaci)
+{
+    Kampanja *k; 
+
+    printf("\n----PRETRAGA PO ID-U-----\n");
+    k = odaberiKampanju (podaci, "Id kampanje"); 
+
+    if ( k != NULL)
+    {
+        ispisiKampanju (podaci, k); 
+    }
+}
+
+//Unosi novu vrijednost jednog polja u kopiju kampanje i provjerava pravila//
+
+static int unesiNovuVrijednost (Podaci *podaci, Kampanj *nova, int izbor)
+{
+    if (izbor == 1)
+    {
+        return UnesiTekst ("Novi naziv", nova -> naziv, Duzina_Teksta);
+    }
+
+    if (izbor == 2)
+    {
+        return UnesiTekst ("Novi cilj", nova -> cilj, Duzina_Teksta); 
+    }
+    if (izbor == 3)
+    {
+        return UnesiTekst ("Novi pocetak", &nova -> pocetak || !unesiDatum ("Novi kraj", &nova -> kraj))
+    }
+    return 0; 
+}
+return provjeriPeriod (podaci, nova); 
+}
+
+if (!unesiIznos ("Novi budzet (KM)", &nova -> budzet))
+{
+    return 0;
+}
+return provjeriBudzet (podaci, nova); 
+
+
+//Izmjena jedne kampanje: prvo se mijenja kopija, pa se prikaze staro i novo pa tek poslije potvrde kopija zamijeni orginal//
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
