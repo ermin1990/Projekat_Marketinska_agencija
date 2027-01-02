@@ -3,20 +3,12 @@
 
 #include "zajednicko.h"
 
-/* Obavezni ulaz za opciju 7 u glavnom meniju (ne mijenjati potpis) */
+/*
+ * Glavna funkcija modula za izvoz (poziva se iz main.c, npr. opcija 7).
+ * Korisniku nudi odabir formata (TXT/CSV), filtriranje po ciljnoj publici
+ * i dostupnosti, sortiranje kopije zapisa po cijeni klika te siguran upis
+ * preko privremene datoteke (.tmp) uz očuvanje podataka u memoriji.
+ */
 void izveziPodatke(Podaci *podaci);
 
-/* Pomoćne funkcije za filtrirani izvoz (TSV / tabulatorom odvojena polja) */
-int izveziKanaleUFajl(const Podaci *podaci, const char *putanja,
-                      const char *ciljnaPublika, int samoDostupni,
-                      int sortirajPoCijeni);
-
-int izveziOglaseUFajl(const Podaci *podaci, const char *putanja,
-                      int kampanjaId, int sifraKanala, int samoAktivni);
-
-int izveziUcinakUFajl(const Podaci *podaci, const char *putanja,
-                      int oglasId, Datum odDatuma, Datum doDatuma);
-
-int izveziZbirniPregledUFajl(const Podaci *podaci, const char *putanja);
-
-#endif
+#endif /* IZVOZ_H */
