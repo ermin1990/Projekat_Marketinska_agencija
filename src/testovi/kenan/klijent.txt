@@ -1,0 +1,2 @@
+id	sifraKlijenta	naziv	kontakt	djelatnost	brojUgovora	pocetakDan	pocetakMjesec	pocetakGodina	krajDan	krajMjesec	krajGodina	vrijednost	stanje
+1	1	Festival	info@festival.ba	Marketing	U1	1	5	2027	31	5	2027	100000	0

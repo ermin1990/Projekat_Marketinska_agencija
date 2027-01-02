@@ -1,4 +1,10 @@
+/* PRIVREMENO: učitavanje i spasavanje kanala je zaduženje Sulja Ćatića
+ * (zadatak #7), ali bez ovoga program ne može da se poveže. Ermin je
+ * napisao radnu verziju po šablonu kampanje; Suljo je može preuzeti ili
+ * zamijeniti svojom. */
+
 #include "kanal.h"
+#include "unos.h"
 
 #include <ctype.h>
 #include <errno.h>
