@@ -9,13 +9,6 @@
 #define DATOTEKA_UCINCI "podaci/ucinak.txt"
 #define PRIVREMENA_DATOTEKA "podaci/ucinak_tmp.txt"
 
-/* PRIVREMENO: pravi podmeni piše Muamer; ovo samo prikazuje poruku
- * dok njegov meni ne dođe, pa se funkcije ispod spoje na izbor. */
-void meniUcinak(Podaci *podaci)
-{
-    (void)podaci;
-    printf("\nDnevni učinak oglasa: ovaj dio je još u izradi.\n");
-}
 
 /*Vraća dužinu teksta(broji do '\0')*/
 static int duzinaTeksta(const char *tekst){
@@ -209,25 +202,6 @@ static int potvrda(const char*poruka){
     return 0;
 }
 
-
-static Kanal *nadjiKanal(Podaci *podaci, int sifraKanala) {
-    int i;
-    int brojKanala = podaci->kanali.broj;
-    for (i = 0; i < brojKanala; i++) {
-        if (podaci->kanali.niz[i].sifraKanala == sifraKanala) {
-            return &podaci->kanali.niz[i];
-        }
-    }
-    return NULL;
-}
-
-static const char*nazivKanala(Podaci *podaci,int sifraKanala){
-    Kanal *k=nadjiKanal(podaci,sifraKanala);
-    if(k==NULL){
-        return "Nepoznat kanal";
-    }
-    return k->naziv;
-}
 
 static int nadjiIndeksUcinka(ListaUcinaka*lista,int id){
     int i;
@@ -679,7 +653,6 @@ static void pretragaUcinka(Podaci *podaci) {
 
 static void izmjenaUcinaka(Podaci *podaci){
     int id,indeks;
-    int i;
     Ucinak stari;
     Ucinak novi;
     Oglas *oglas;
@@ -760,18 +733,7 @@ static void izmjenaUcinaka(Podaci *podaci){
         return;
     }
 
-    for(i =indeks;i<(int)podaci->ucinci.broj-1;i++){
-        podaci->ucinci.niz[i]=podaci->ucinci.niz[i+1];
-    }
-    podaci->ucinci.broj--;
-    provjera=provjeriTrosak(podaci,novi.oglasId,novi.datum,novi.klikovi);
-
-    for(i=(int)podaci->ucinci.broj;i>indeks;i--){
-        podaci->ucinci.niz[i]=podaci->ucinci.niz[i-1];
-    }
-
-    podaci->ucinci.niz[indeks]=stari;
-    podaci->ucinci.broj++;
+    provjera = provjeriTrosak(podaci, novi.oglasId, novi.datum, novi.klikovi);
 
     printf("\nStara vrijednost:klikovi=%d,trosak=",stari.klikovi);
     ispisiNovac((long)stari.klikovi*oglas->cijenaKlika);
@@ -980,6 +942,72 @@ static void sortiranjeUcinka(Podaci *podaci){
     pregledUcinka(podaci);
 
 }
+
+void meniUcinak(Podaci *podaci) {
+    int izbor = -1;
+    static int ucitano = 0;
+
+    if (!ucitano) {
+        if (!ucitajUcinke(&podaci->ucinci, DATOTEKA_UCINCI)) {
+            printf("Upozorenje: ucitavanje ucinaka nije uspjelo.\n");
+        }
+        ucitano = 1;
+    }
+
+    do {
+        printf("\n=== DNEVNI UCINAK OGLASA ===\n");
+        printf("1. Dodaj ucinak\n");
+        printf("2. Pregled svih ucinaka\n");
+        printf("3. Pretraga po ID\n");
+        printf("4. Izmjena ucinka\n");
+        printf("5. Brisanje ucinka\n");
+        printf("6. Filtriranje\n");
+        printf("7. Sortiranje\n");
+        printf("0. Nazad\n");
+
+        if (!ucitajCijeli("Izbor: ", &izbor)) {
+            printf("Neispravan unos.\n");
+            izbor = -1;
+            continue;
+        }
+
+        switch (izbor) {
+            case 1:
+                dodajUcinak(podaci);
+                break;
+            case 2:
+                pregledUcinka(podaci);
+                break;
+            case 3:
+                pretragaUcinka(podaci);
+                break;
+            case 4:
+                izmjenaUcinaka(podaci);
+                break;
+            case 5:
+                brisanjeUcinka(podaci);
+                break;
+            case 6:
+                filtriranjeUcinka(podaci);
+                break;
+            case 7:
+                sortiranjeUcinka(podaci);
+                break;
+            case 0:
+                
+                break;
+            default:
+                printf("Nepostojeca opcija.\n");
+                break;
+        }
+
+    } while (izbor != 0);
+}
+
+
+
+
+
 
 
 
