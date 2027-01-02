@@ -293,12 +293,18 @@ static void prikazi(Oglas oglas) {
     ispisiKM(oglas.cijenaKlika);
     printf(" | limit ");
     ispisiKM(oglas.limit);
+    /*racuna koliko se klikova moze platiti iz limita oglasa
+if (oglas.cijenaKlika > 0) {
+    printf(" | Maksimalno klikova: %ld",
+           oglas.limit / oglas.cijenaKlika);
+}
+*/
     printf(" | %s\n", stanja[oglas.stanje]);
 }
 //odredivanje redoslijed aoglasa
 static int trebaZamijeniti(Oglas prvi, Oglas drugiOglas) {
     if (kgDatum(prvi.pocetak) != kgDatum(drugiOglas.pocetak)) {
-        return kgDatum(prvi.pocetak) > kgDatum(drugiOglas.pocetak);
+        return kgDatum(prvi.pocetak) > kgDatum(drugiOglas.pocetak); // zamjena < mjenjanje redoslijeda datuma od najnovijeg prema najstarijem
     }
     if (prvi.sifraKanala != drugiOglas.sifraKanala) {
         return prvi.sifraKanala > drugiOglas.sifraKanala;
@@ -344,6 +350,18 @@ for(size_t i=0; i<kopija.broj; i++){
 }
 free(kopija.niz);
 }
+//prolazi kroz prikazane oglase i broji koliko ih je aktivno
+/*
+int aktivni=0;
+
+for(size_t i=0; i<kopija.broj; i++){
+if(kopija.niz[i].stanje==OGLAS_AKTIVAN){
+aktivni++;
+}
+}
+printf("\nUkupno prikazanih: %zu\n", kopija.broj);
+printf("Aktivnih oglasa: %d\n", aktivni);
+*/
 #ifndef TIMSKI_UNOS
 //provjera teksta
 static int ucitajRed(const char *poruka, char *tekst) {
@@ -772,6 +790,20 @@ static void radnjaPoId(Podaci *podaci, int broj) {
         printf("Potroseno ");
         ispisiKM(potrosnja(podaci, *oglas));
         puts("");
+        //koristenje ppotrosnje za racunanje preostale kolicine novca i iskoristenig limita
+        /*
+        long trosak = potrosnja(podaci, *oglas);
+
+    if(trosak >= 0 && trosak <= (*oglas).limit
+       && (*oglas).limit > 0){
+
+        printf("Preostalo: ");
+        ispisiKM((*oglas).limit - trosak);
+
+        printf("\nIskoristeno: %.2f%%\n",
+               100.0 * trosak / (*oglas).limit);
+    }
+        */
         return;
     }
     if (broj == 8) {

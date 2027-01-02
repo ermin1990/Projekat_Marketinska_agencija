@@ -513,6 +513,13 @@ static void pregledStanja(Podaci podaci) {
 }
 
 void provjeriDatoteke(Podaci *podaci) {
+    /*ukupni broj pronadenih gresaka 
+if (n.brojProblema == 0) {
+    puts("STATUS: Podaci su spremni za obradu.");
+} else {
+    puts("STATUS: Potrebna je ispravka podataka.");
+}
+*/
     Podaci kopija = {0};
     if ((*podaci).imaIzmjena) puts("Provjeravam samo spremljene podatke.");
     if (kgUcitaj(&kopija)) {
@@ -735,6 +742,7 @@ if (!ok) remove(tmp);
     *lista=nova;
     return 1;
 }
+
 
 
 
