@@ -33,10 +33,10 @@ static const char *naslov[]={
 
     //kanali
     "id\tsifraKanala\tnaziv\tvrstaMedija\tciljnaPublika\t"
-    "cijenaKlika\tdatumDan\tdatumkMjesec\tdatumGodina\tdostupan",
+    "cijenaKlika\tdatumDan\tdatumMjesec\tdatumGodina\tdostupan",
 
     //oglasi
-    "id\tkampanjaId\tsifraKanala\tnaslov\tpocetakDan\tpocetakMjesec\tpocetakGodina\tkrajDan\tkrajMjesec\tkrajGodina"
+    "id\tkampanjaId\tsifraKanala\tnaslov\tpocetakDan\tpocetakMjesec\tpocetakGodina\tkrajDan\tkrajMjesec\tkrajGodina\t"
     "cijenaKlika\tlimit\tstanje",
 
     //dnevni ucinak
