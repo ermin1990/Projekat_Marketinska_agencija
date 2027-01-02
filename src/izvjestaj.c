@@ -8,7 +8,7 @@
 
 static const char *nazivKanala(Podaci *podaci, int sifraKanala) {
     int i;
-    for (i = 0; i < podaci->kanali.broj; i++) {
+    for (i = 0; i < (int)podaci->kanali.broj; i++) {
         if (podaci->kanali.niz[i].sifraKanala == sifraKanala) {
             return podaci->kanali.niz[i].naziv;
         }
@@ -58,7 +58,7 @@ static void detaljOglasaIzvjestaj(Podaci *podaci) {
     printf("\nLimit: ");      ispisiIznos(oglas->limit);
     printf("\n\nDnevni zapisi:\n");
 
-    for (i = 0; i < podaci->ucinci.broj; i++) {
+    for (i = 0; i < (int)podaci->ucinci.broj; i++) {
         Ucinak *u = &podaci->ucinci.niz[i];
         if (u->oglasId == oglasId) {
             long trosak = (long)u->klikovi * oglas->cijenaKlika;
@@ -117,7 +117,7 @@ static void pregledIzvjestaj(Podaci *podaci) {
         return;
     }
 
-    for (i = 0; i < podaci->kampanje.broj; i++) {
+    for (i = 0; i < (int)podaci->kampanje.broj; i++) {
         Kampanja *kmp = &podaci->kampanje.niz[i];
         long trosakKampanje = 0;
 
@@ -125,7 +125,7 @@ static void pregledIzvjestaj(Podaci *podaci) {
         ispisiIznos(kmp->budzet);
         printf(")\n");
 
-        for (j = 0; j < podaci->oglasi.broj; j++) {
+        for (j = 0; j < (int)podaci->oglasi.broj; j++) {
             Oglas *o = &podaci->oglasi.niz[j];
             if (o->kampanjaId == kmp->id) {
                 long trosak = trosakOglasa(podaci, o->id);
@@ -173,7 +173,7 @@ static void rangiranjeKanala(Podaci *podaci) {
         kupovine[k] = 0;
     }
 
-    for (i = 0; i < podaci->oglasi.broj; i++) {
+    for (i = 0; i < (int)podaci->oglasi.broj; i++) {
         Oglas *o = &podaci->oglasi.niz[i];
         int indeks = -1;
 
@@ -186,7 +186,7 @@ static void rangiranjeKanala(Podaci *podaci) {
             sifre[indeks] = o->sifraKanala;
         }
 
-        for (j = 0; j < podaci->ucinci.broj; j++) {
+        for (j = 0; j < (int)podaci->ucinci.broj; j++) {
             if (podaci->ucinci.niz[j].oglasId == o->id) {
                 troskovi[indeks] += (long)podaci->ucinci.niz[j].klikovi * o->cijenaKlika;
                 kupovine[indeks] += podaci->ucinci.niz[j].kupovine;
@@ -268,7 +268,7 @@ static void matricaPotrosnje(Podaci *podaci) {
     sifre = (int *)malloc(maxKanala * sizeof(int));
     if (sifre == NULL) { printf("Greska memorije.\n"); return; }
 
-    for (i = 0; i < podaci->oglasi.broj; i++) {
+    for (i = 0; i < (int)podaci->oglasi.broj; i++) {
         int s = podaci->oglasi.niz[i].sifraKanala;
         int postoji = 0;
         for (k = 0; k < brojKanala; k++) {
@@ -320,7 +320,7 @@ static void matricaPotrosnje(Podaci *podaci) {
         }
     }
 
-    for (i = 0; i < podaci->ucinci.broj; i++) {
+    for (i = 0; i < (int)podaci->ucinci.broj; i++) {
         Ucinak *u = &podaci->ucinci.niz[i];
         Oglas *o = nadjiOglas(&podaci->oglasi, u->oglasId);
         int red = -1, kolona = 0;

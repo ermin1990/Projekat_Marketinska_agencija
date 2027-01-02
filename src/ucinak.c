@@ -945,6 +945,14 @@ static void sortiranjeUcinka(Podaci *podaci){
 
 void meniUcinak(Podaci *podaci) {
     int izbor = -1;
+    static int ucitano = 0;
+
+    if (!ucitano) {
+        if (!ucitajUcinke(&podaci->ucinci, DATOTEKA_UCINCI)) {
+            printf("Upozorenje: ucitavanje ucinaka nije uspjelo.\n");
+        }
+        ucitano = 1;
+    }
 
     do {
         printf("\n=== DNEVNI UCINAK OGLASA ===\n");
