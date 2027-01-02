@@ -1,0 +1,1 @@
+id	oglasId	datumDan	datumMjesec	datumGodina	prikazi	klikovi	kupovine	prihod	napomena

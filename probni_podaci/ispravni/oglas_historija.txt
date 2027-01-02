@@ -1,0 +1,1 @@
+radnja	id	kampanjaId	sifraKanala	naslov	pocetak	kraj	cijenaKlika	limit	stanje

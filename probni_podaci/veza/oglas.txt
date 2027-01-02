@@ -1,0 +1,2 @@
+id	kampanjaId	sifraKanala	naslov	pocetakDan	pocetakMjesec	pocetakGodina	krajDan	krajMjesec	krajGodina	cijenaKlika	limit	stanje
+41	999	1	Festival	1	5	2027	31	5	2027	40	10000	1
