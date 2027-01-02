@@ -876,60 +876,29 @@ static void filtrirajUgovore(Podaci *podaci)
     }
 }
 
-/* Poređenje za qsort: po nazivu klijenta. */
-static int usporediNaziv(const void *prvi, const void *drugi)
+/* Govori da li ugovor a treba doći poslije ugovora b, zavisno od toga
+ * po čemu sortiramo (1 naziv, 2 početak, 3 vrijednost, 4 ukupno klijenta).
+ * Isti obrazac kao bubble sort u kampanja.c i oglas.c, da sortiranje
+ * izgleda isto u cijelom programu. */
+static int trebaZamijeniti(Podaci *podaci, Klijent a, Klijent b, int nacin)
 {
-    const Klijent *a = prvi;
-    const Klijent *b = drugi;
-
-    return strcmp(a->naziv, b->naziv);
-}
-
-/* Poređenje za qsort: po datumu početka ugovora. */
-static int usporediPeriod(const void *prvi, const void *drugi)
-{
-    const Klijent *a = prvi;
-    const Klijent *b = drugi;
-
-    return uporediDatume(a->pocetak, b->pocetak);
-}
-
-/* Poređenje za qsort: po vrijednosti ugovora, od najveće. */
-static int usporediVrijednost(const void *prvi, const void *drugi)
-{
-    const Klijent *a = prvi;
-    const Klijent *b = drugi;
-
-    if (a->vrijednost > b->vrijednost) {
-        return -1;
+    if (nacin == 1) {
+        return strcmp(a.naziv, b.naziv) > 0;
     }
-    if (a->vrijednost < b->vrijednost) {
-        return 1;
+    if (nacin == 2) {
+        return uporediDatume(a.pocetak, b.pocetak) > 0;
     }
-    return 0;
-}
-
-/* Niz koji uspoređuje po ukupnoj vrijednosti klijenta (zadatak #10). */
-static ListaKlijenata *listaZaUkupno;
-
-static int usporediUkupnoKlijenta(const void *prvi, const void *drugi)
-{
-    const Klijent *a = prvi;
-    const Klijent *b = drugi;
-    long ukupnoA = ukupnoKlijenta(listaZaUkupno, a->sifraKlijenta);
-    long ukupnoB = ukupnoKlijenta(listaZaUkupno, b->sifraKlijenta);
-
-    if (ukupnoA > ukupnoB) {
-        return -1;
+    if (nacin == 3) {
+        return a.vrijednost < b.vrijednost; /* od najveće prema najmanjoj */
     }
-    if (ukupnoA < ukupnoB) {
-        return 1;
-    }
-    return 0;
+    /* nacin == 4: ukupna vrijednost svih ugovora klijenta */
+    return ukupnoKlijenta(&podaci->klijenti, a.sifraKlijenta) <
+           ukupnoKlijenta(&podaci->klijenti, b.sifraKlijenta);
 }
 
 /* Sortiranje: po nazivu, periodu, vrijednosti ugovora ili ukupnoj
- * vrijednosti svih ugovora klijenta. Sortira niz na mjestu. */
+ * vrijednosti svih ugovora klijenta. Obično bubble sort: u svakom prolazu
+ * poredimo susjedne ugovore i zamijenimo ih ako nisu u dobrom redoslijedu. */
 static void sortirajUgovore(Podaci *podaci)
 {
     ListaKlijenata *lista = &podaci->klijenti;
@@ -944,20 +913,14 @@ static void sortirajUgovore(Podaci *podaci)
         return;
     }
 
-    switch (izbor) {
-    case 1:
-        qsort(lista->niz, lista->broj, sizeof(Klijent), usporediNaziv);
-        break;
-    case 2:
-        qsort(lista->niz, lista->broj, sizeof(Klijent), usporediPeriod);
-        break;
-    case 3:
-        qsort(lista->niz, lista->broj, sizeof(Klijent), usporediVrijednost);
-        break;
-    case 4:
-        listaZaUkupno = lista;
-        qsort(lista->niz, lista->broj, sizeof(Klijent), usporediUkupnoKlijenta);
-        break;
+    for (size_t i = 0; i < lista->broj - 1; i++) {
+        for (size_t j = 0; j < lista->broj - 1 - i; j++) {
+            if (trebaZamijeniti(podaci, lista->niz[j], lista->niz[j + 1], izbor)) {
+                Klijent privremeni = lista->niz[j];
+                lista->niz[j] = lista->niz[j + 1];
+                lista->niz[j + 1] = privremeni;
+            }
+        }
     }
     podaci->imaIzmjena = 1;
     printf("\nUGOVORI POSLIJE SORTIRANJA:\n");

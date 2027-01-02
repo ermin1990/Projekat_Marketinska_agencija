@@ -14,8 +14,6 @@
 #include "unos.h"
 #include "zajednicko.h"
 
-#define DUZINA_REDA 100
-
 static void prikaziGlavniMeni(void)
 {
     printf("\n=== MARKETINŠKA AGENCIJA ===\n");
@@ -28,37 +26,6 @@ static void prikaziGlavniMeni(void)
     printf("7. Izvoz podataka\n");
     printf("8. Provjera datoteka\n");
     printf("0. Izlaz\n");
-    printf("Izbor > ");
-    fflush(stdout);
-}
-
-static int procitajIzbor(void)
-{
-    char red[DUZINA_REDA];
-    char *kraj;
-    long broj;
-
-    if (fgets(red, sizeof(red), stdin) == NULL) {
-        return -2; /* kraj ulaza */
-    }
-
-    if (strchr(red, '\n') == NULL) {
-        int znak = getchar();
-        while (znak != '\n' && znak != EOF) {
-            znak = getchar();
-        }
-        return -1;
-    }
-
-    broj = strtol(red, &kraj, 10);
-
-    if (kraj == red || (*kraj != '\n' && *kraj != '\r')) {
-        return -1;
-    }
-    if (broj < 0 || broj > 8) {
-        return -1;
-    }
-    return (int)broj;
 }
 
 int main(void)
@@ -72,16 +39,13 @@ int main(void)
 
     do {
         prikaziGlavniMeni();
-        izbor = procitajIzbor();
 
-        /* Kraj ulaza: pokušavamo spasiti izmjene, a zatim izlazimo. */
-        if (izbor == -2) {
-            if (podaci.imaIzmjena && !sacuvajSve(&podaci)) {
-                printf("Greska: nije sve spaseno prije izlaza.\n");
-            }
-            oslobodiSve(&podaci);
-            printf("\nDoviđenja!\n");
-            return 0;
+        /* Za unos broja koristimo zajedničku funkciju iz unos.h umjesto da
+         * sami ponovo pišemo čitanje i provjeru broja. Ako ulaz završi
+         * (npr. Ctrl+D), unesiBroj vrati 0 i mi se ponašamo kao da je
+         * korisnik izabrao izlaz. */
+        if (!unesiBroj("Izbor", 0, 8, &izbor)) {
+            izbor = 0;
         }
 
         switch (izbor) {
